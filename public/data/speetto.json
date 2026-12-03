@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T18:09:17.421Z",
+  "updatedAt": "2026-12-03T22:43:54.926Z",
   "rounds": [
     {
       "game": "스피또1000",
@@ -8,7 +8,7 @@
       "status": "판매중",
       "rank1Remaining": 12,
       "rank1Total": 12,
-      "stockRate": 6
+      "stockRate": 14
     },
     {
       "game": "스피또1000",
@@ -17,7 +17,7 @@
       "status": "판매중",
       "rank1Remaining": 5,
       "rank1Total": 11,
-      "stockRate": 65
+      "stockRate": 76
     },
     {
       "game": "스피또1000",
@@ -206,7 +206,7 @@
       "status": "판매중",
       "rank1Remaining": 0,
       "rank1Total": 8,
-      "stockRate": 73
+      "stockRate": 76
     },
     {
       "game": "스피또2000",
@@ -314,7 +314,7 @@
       "status": "판매중",
       "rank1Remaining": 3,
       "rank1Total": 5,
-      "stockRate": 63
+      "stockRate": 64
     },
     {
       "game": "스피또500",
@@ -333,6 +333,14 @@
       "rank": 2,
       "store": "교통카드충전소",
       "address": "경기 고양시 덕양구 화정로 58 화정역2번출구",
+      "region": "경기"
+    },
+    {
+      "game": "스피또2000",
+      "round": 70,
+      "rank": 2,
+      "store": "도깨비복권",
+      "address": "경기 수원시 장안구 정조로933번길 12 1층",
       "region": "경기"
     },
     {
