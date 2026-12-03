@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T23:34:55.459Z",
+  "updatedAt": "2026-12-03T18:09:17.421Z",
   "rounds": [
     {
       "game": "스피또1000",
@@ -15,7 +15,7 @@
       "gameCode": "SP1000",
       "round": 111,
       "status": "판매중",
-      "rank1Remaining": 6,
+      "rank1Remaining": 5,
       "rank1Total": 11,
       "stockRate": 65
     },
@@ -5886,6 +5886,14 @@
       "store": "진플러스",
       "address": "대전 중구 대종로 301-1 1층",
       "region": "대전"
+    },
+    {
+      "game": "스피또1000",
+      "round": 111,
+      "rank": 1,
+      "store": "대박스타",
+      "address": "인천 미추홀구 경인로 348 1층",
+      "region": "인천"
     },
     {
       "game": "스피또1000",
