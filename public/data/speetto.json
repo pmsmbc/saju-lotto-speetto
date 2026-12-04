@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T05:32:04.581Z",
+  "updatedAt": "2026-12-04T11:31:47.757Z",
   "rounds": [
     {
       "game": "스피또1000",
@@ -15,7 +15,7 @@
       "gameCode": "SP1000",
       "round": 111,
       "status": "판매중",
-      "rank1Remaining": 5,
+      "rank1Remaining": 4,
       "rank1Total": 11,
       "stockRate": 76
     },
@@ -5861,6 +5861,14 @@
       "rank": 1,
       "store": "다올복권판매점",
       "address": "경기 성남시 분당구 성남대로 51 143호",
+      "region": "경기"
+    },
+    {
+      "game": "스피또1000",
+      "round": 111,
+      "rank": 1,
+      "store": "탑드림",
+      "address": "경기 성남시 분당구 돌마로 68 1동 1층 114호",
       "region": "경기"
     },
     {
