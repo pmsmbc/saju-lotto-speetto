@@ -6,17 +6,32 @@ import PageIntro from '../components/PageIntro.jsx'
 
 const STORE_KEY = 'satto.name'
 const UNKNOWN = '_'
-const SHOW_FIRST = 18
+const SHOW_FIRST = 24
 const LUCK = { won: '초년운', hyeong: '장년운', i: '중년운', jeong: '말년운' }
 
 const isNamePart = (v) => /^[가-힣]{1,2}$/.test(v)
 
+const isText = (v) => typeof v === 'string'
+
+// 저장값은 형식이 맞는 것만 쓴다 (손상·조작된 값은 버림)
 function loadSaved() {
   try {
-    return JSON.parse(localStorage.getItem(STORE_KEY)) ?? {}
+    const v = JSON.parse(localStorage.getItem(STORE_KEY))
+    const picks = v?.picks && typeof v.picks === 'object' && !Array.isArray(v.picks)
+      ? Object.fromEntries(Object.entries(v.picks).filter(([, c]) => isText(c)))
+      : {}
+    return { sur: isText(v?.sur) ? v.sur : '', given: isText(v?.given) ? v.given : '', picks }
   } catch {
-    return {}
+    return { sur: '', given: '', picks: {} }
   }
+}
+
+// 글자 수 안내: 세 글자 이상이면 바로, 아니면 두 칸을 다 채웠고 입력(조합) 중인 자모가 없을 때만
+function showLengthHint(sur, given) {
+  if (sur.length > 2 || given.length > 2) return true
+  if (!sur || !given) return false
+  if (/[ㄱ-ㅎㅏ-ㅣ]/.test(sur + given)) return false
+  return !(isNamePart(sur) && isNamePart(given))
 }
 
 // 공유 링크 (?s=성&g=이름&h=글자별 한자, 모름은 _)
@@ -96,9 +111,16 @@ function HanjaPicker({ syl, surname, options, picked, onPick, failed }) {
 export function NamePage({ loadDict = loadHanjaDict }) {
   const [shared] = useState(fromUrl)
   const [saved] = useState(loadSaved)
-  const [sur, setSur] = useState(shared?.sur ?? saved.sur ?? '')
-  const [given, setGiven] = useState(shared?.given ?? saved.given ?? '')
-  const [picks, setPicks] = useState(shared ? {} : (saved.picks ?? {}))
+  const [sur, setSur] = useState(shared?.sur ?? saved.sur)
+  const [given, setGiven] = useState(shared?.given ?? saved.given)
+  const [picks, setPicks] = useState(shared ? {} : saved.picks)
+  // 공유 링크로 들어온 이름은 방문자가 손대기 전까지 저장하지 않는다
+  const [touched, setTouched] = useState(!shared)
+
+  useEffect(() => {
+    // 링크 값을 주소창에서 지워, 이름을 고친 뒤 새로고침해도 공유된 이름으로 돌아가지 않게 한다
+    if (shared) window.history.replaceState(window.history.state, '', window.location.pathname)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const [dict, setDict] = useState(null)
   const [failed, setFailed] = useState(false)
 
@@ -118,12 +140,13 @@ export function NamePage({ loadDict = loadHanjaDict }) {
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
+    if (!touched) return
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({ sur, given, picks }))
     } catch {
       // 저장 실패는 무시
     }
-  }, [sur, given, picks])
+  }, [sur, given, picks, touched])
 
   const valid = isNamePart(sur) && isNamePart(given)
   const loading = !dict && !failed
@@ -152,13 +175,13 @@ export function NamePage({ loadDict = loadHanjaDict }) {
       <div className="saju-form surface-card">
         <label className="saju-field">
           <span>성</span>
-          <input type="text" value={sur} maxLength={3} placeholder="김" autoComplete="off" onChange={(e) => setSur(e.target.value.trim())} />
+          <input type="text" value={sur} maxLength={3} placeholder="김" autoComplete="off" onChange={(e) => { setTouched(true); setSur(e.target.value.trim()) }} />
         </label>
         <label className="saju-field">
           <span>이름</span>
-          <input type="text" value={given} maxLength={3} placeholder="민준" autoComplete="off" onChange={(e) => setGiven(e.target.value.trim())} />
+          <input type="text" value={given} maxLength={3} placeholder="민준" autoComplete="off" onChange={(e) => { setTouched(true); setGiven(e.target.value.trim()) }} />
         </label>
-        {(sur || given) && !valid && <p className="hint">성과 이름은 각각 한글 1~2자로 입력해 주세요</p>}
+        {showLengthHint(sur, given) && <p className="hint">성과 이름은 각각 한글 1~2자로 입력해 주세요</p>}
         {valid && loading && <p className="status">한자 목록을 불러오는 중…</p>}
         {valid && failed && <p className="hint">한자 목록을 불러오지 못해 한글 획수로 계산합니다</p>}
         {valid && !loading && rows.map((r) => (
@@ -169,7 +192,7 @@ export function NamePage({ loadDict = loadHanjaDict }) {
             options={r.options}
             picked={r.picked}
             failed={failed}
-            onPick={(c) => setPicks((p) => ({ ...p, [r.key]: c }))}
+            onPick={(c) => { setTouched(true); setPicks((p) => ({ ...p, [r.key]: c })) }}
           />
         ))}
       </div>

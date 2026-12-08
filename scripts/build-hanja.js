@@ -56,7 +56,21 @@ export function dueumVariant(syl) {
   return String.fromCharCode(0xac00 + next * 588 + (code % 588))
 }
 
-const isCompat = (cp) => (cp >= 0xf900 && cp <= 0xfaff) || (cp >= 0x2f800 && cp <= 0x2fa1f)
+// 호환 한자(金의 U+F90A 등)는 정규형으로 바뀌므로 뺀다. 호환 블록에 있어도 정규형이 같은 통합 한자(﨑 등)는 둔다.
+export const isCanonical = (c) => c.normalize('NFC') === c
+
+// 두음 읽기로 실을 때 훈음 끝의 음을 바뀐 음으로 고친다 (아름다운 옥 림 → 아름다운 옥 임)
+export function altMeaning(meaning, from, to) {
+  return meaning.endsWith(from) ? meaning.slice(0, -from.length) + to : meaning
+}
+
+// 원래 읽기 목록과 두음 읽기 목록을 각자의 상대 위치(index/total)로 고르게 섞는다. 같으면 원래 읽기가 먼저.
+// 항목: [값, 자기 목록에서의 순서, 자기 목록 길이]
+export function interleave(natives, alts) {
+  const tagged = [...natives.map((e) => [...e, 0]), ...alts.map((e) => [...e, 1])]
+  tagged.sort((a, b) => a[1] / a[2] - b[1] / b[2] || a[3] - b[3])
+  return tagged.map((e) => e[0])
+}
 
 function readUnihan(dir) {
   const chars = new Map() // char -> { rs, total, readings: [[syl, flags]] }
@@ -68,8 +82,8 @@ function readUnihan(dir) {
       const [cpHex, key, value] = line.split('\t')
       if (!['kHangul', 'kRSUnicode', 'kTotalStrokes'].includes(key)) continue
       const cp = Number.parseInt(cpHex.slice(2), 16)
-      if (isCompat(cp)) continue
       const c = String.fromCodePoint(cp)
+      if (!isCanonical(c)) continue
       const e = chars.get(c) ?? { readings: [] }
       if (key === 'kHangul') e.readings = value.split(' ').map((r) => r.split(':'))
       if (key === 'kRSUnicode') e.rs = value
@@ -106,24 +120,37 @@ function main() {
 
   const chars = readUnihan(tmp)
   const { bySylChar, byChar, order } = readHanjaTxt(hanjaTxt)
-  const r = {}
+  // 1) Unihan 읽기 그대로의 목록 (hanja.txt 등장 순서)
+  const native = {} // syl -> [[char, strokes, meaning]]
+  const altOf = [] // [syl(바뀐 음), 원래 음, char]
   for (const [char, e] of chars) {
     if (!e.rs || !e.total || !e.readings.length) continue
     if (!e.readings.some(([, flags = '']) => /[EN]/.test(flags))) continue
     const strokes = wonhoek(e.rs, e.total)
     const syls = e.readings.map(([syl]) => syl)
-    for (const syl of [...syls]) {
-      const alt = dueumVariant(syl)
-      if (alt && !syls.includes(alt)) syls.push(alt)
-    }
     for (const syl of syls) {
       const meaning = bySylChar.get(`${syl}:${char}`) ?? byChar.get(char) ?? ''
-      ;(r[syl] ??= []).push([char, strokes, meaning])
+      ;(native[syl] ??= []).push([char, strokes, meaning])
+      const alt = dueumVariant(syl)
+      if (alt && !syls.includes(alt)) altOf.push([alt, syl, char])
     }
   }
-  for (const [syl, list] of Object.entries(r)) {
+  for (const [syl, list] of Object.entries(native)) {
     const rank = (c) => order.get(`${syl}:${c}`) ?? Number.MAX_SAFE_INTEGER
     list.sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].codePointAt(0) - b[0].codePointAt(0))
+  }
+  // 2) 두음 읽기(림 → 임)는 원래 음 목록에서의 상대 위치대로 섞어 넣는다
+  const alts = {} // syl -> [[entry, index, total]]
+  for (const [alt, from, char] of altOf) {
+    const src = native[from]
+    const index = src.findIndex((x) => x[0] === char)
+    const [, strokes, meaning] = src[index]
+    ;(alts[alt] ??= []).push([[char, strokes, altMeaning(meaning, from, alt)], index, src.length])
+  }
+  const r = {}
+  for (const syl of new Set([...Object.keys(native), ...Object.keys(alts)])) {
+    const own = native[syl] ?? []
+    r[syl] = interleave(own.map((x, i) => [x, i, own.length]), alts[syl] ?? [])
   }
   const sorted = Object.fromEntries(Object.keys(r).sort().map((k) => [k, r[k]]))
   const meta = {

@@ -126,3 +126,35 @@ test('성씨 표에 없는 성은 한자를 미리 고르지 않는다', async (
   typeName('빈', '민')
   expect(await screen.findByRole('button', { name: /貧/ })).toHaveAttribute('aria-pressed', 'false')
 })
+
+test('성만 입력한 동안에는 글자 수 안내를 띄우지 않는다', () => {
+  render(<NamePage loadDict={okDict} />)
+  fireEvent.change(screen.getByLabelText('성'), { target: { value: '김' } })
+  expect(screen.queryByText(/성과 이름은 각각 한글 1~2자/)).toBeNull()
+  fireEvent.change(screen.getByLabelText('이름'), { target: { value: 'ㅁ' } })
+  expect(screen.queryByText(/성과 이름은 각각 한글 1~2자/)).toBeNull()
+})
+
+test('세 글자 이상이면 바로 안내한다', () => {
+  render(<NamePage loadDict={okDict} />)
+  fireEvent.change(screen.getByLabelText('성'), { target: { value: '남궁민' } })
+  expect(screen.getByText(/성과 이름은 각각 한글 1~2자/)).toBeInTheDocument()
+})
+
+test('공유 링크로 들어와도 방문자의 저장값을 덮지 않고, 주소창의 링크 값을 지운다', async () => {
+  localStorage.setItem('satto.name', JSON.stringify({ sur: '이', given: '준', picks: {} }))
+  window.history.replaceState({}, '', '/name/?s=%EA%B9%80&g=%EB%AF%BC%EC%A4%80&h=%E9%87%91%E6%B0%91%E4%BF%8A')
+  render(<NamePage loadDict={okDict} />)
+  await screen.findByTestId('name-result')
+  expect(window.location.search).toBe('')
+  expect(JSON.parse(localStorage.getItem('satto.name')).sur).toBe('이')
+  fireEvent.change(screen.getByLabelText('이름'), { target: { value: '민' } })
+  expect(JSON.parse(localStorage.getItem('satto.name'))).toMatchObject({ sur: '김', given: '민' })
+})
+
+test('저장값 형식이 이상하면 무시한다', () => {
+  localStorage.setItem('satto.name', JSON.stringify({ sur: { a: 1 }, given: 3, picks: 'x' }))
+  render(<NamePage loadDict={okDict} />)
+  expect(screen.getByLabelText('성')).toHaveValue('')
+  expect(screen.getByLabelText('이름')).toHaveValue('')
+})
