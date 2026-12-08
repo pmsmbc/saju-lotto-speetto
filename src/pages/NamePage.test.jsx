@@ -36,10 +36,41 @@ test('한자를 고르면 점수와 4격 숫자를 보여준다', async () => {
   for (const n of [14, 13, 17, 22]) expect(result).toHaveTextContent(String(n))
 })
 
-test('성 자리는 첫 성씨 한자가 미리 골라져 있다', async () => {
+test('성 자리는 첫 성씨 한자가 미리 골라져 접혀 있다', async () => {
   render(<NamePage loadDict={okDict} />)
   typeName('김', '민준')
-  expect(await screen.findByRole('button', { name: /金/ })).toHaveAttribute('aria-pressed', 'true')
+  expect(await screen.findByRole('button', { name: '김 한자 바꾸기' })).toHaveTextContent('金')
+  expect(screen.queryByRole('button', { name: /^金/ })).toBeNull()
+})
+
+test('한 글자씩 고른다: 고르면 접히고 다음 글자가 펼쳐진다', async () => {
+  render(<NamePage loadDict={okDict} />)
+  typeName('김', '민준')
+  expect(await screen.findByRole('button', { name: /民/ })).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: /俊/ })).toBeNull()
+  expect(screen.getByRole('button', { name: '준 한자 고르기' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: /民/ }))
+  expect(screen.getByRole('button', { name: '민 한자 바꾸기' })).toHaveTextContent('民')
+  expect(screen.getByRole('button', { name: /俊/ })).toBeInTheDocument()
+})
+
+test('접힌 글자를 누르면 다시 펼쳐 바꿀 수 있다', async () => {
+  render(<NamePage loadDict={okDict} />)
+  typeName('김', '민준')
+  fireEvent.click(await screen.findByRole('button', { name: /民/ }))
+  fireEvent.click(screen.getByRole('button', { name: '민 한자 바꾸기' }))
+  expect(screen.getByRole('button', { name: /民/ })).toHaveAttribute('aria-pressed', 'true')
+  fireEvent.click(screen.getByRole('button', { name: /旻/ }))
+  expect(screen.getByRole('button', { name: '민 한자 바꾸기' })).toHaveTextContent('旻')
+})
+
+test('한자는 더 보기 없이 모두 보여준다', async () => {
+  const many = { meta: {}, r: { ...DICT.r, 민: Array.from({ length: 40 }, (_, i) => [String.fromCodePoint(0x4e00 + i), 5, `뜻${i} 민`]) } }
+  render(<NamePage loadDict={() => Promise.resolve(many)} />)
+  typeName('김', '민준')
+  expect(await screen.findByRole('group', { name: '민 한자 선택' })).toBeInTheDocument()
+  expect(screen.getByRole('group', { name: '민 한자 선택' }).querySelectorAll('.hanja-chip:not(.unknown)')).toHaveLength(40)
+  expect(screen.queryByText(/더 보기/)).toBeNull()
 })
 
 test('외자 이름이면 가성수 1 안내를 보여준다', async () => {
@@ -54,8 +85,7 @@ test('외자 이름이면 가성수 1 안내를 보여준다', async () => {
 test('모름을 고르면 한글 획수로 계산하고 참고용으로 표시한다', async () => {
   render(<NamePage loadDict={okDict} />)
   typeName('김', '민준')
-  const unknown = await screen.findAllByRole('button', { name: '모름' })
-  fireEvent.click(unknown[1])
+  fireEvent.click(await screen.findByRole('button', { name: '모름' }))
   fireEvent.click(screen.getByRole('button', { name: /俊/ }))
   const result = await screen.findByTestId('name-result')
   expect(result).toHaveTextContent(`${nameScore([8], [hangulStrokes('민'), 9]).score}점`)
@@ -117,8 +147,8 @@ test('사전을 못 불러오면 저장된 한자 대신 모름으로 계산한�
 test('복성은 성 전체로 한자를 미리 고른다 (황보 → 皇甫)', async () => {
   render(<NamePage loadDict={okDict} />)
   typeName('황보', '민')
-  expect(await screen.findByRole('button', { name: /皇/ })).toHaveAttribute('aria-pressed', 'true')
-  expect(screen.getByRole('button', { name: /甫/ })).toHaveAttribute('aria-pressed', 'true')
+  expect(await screen.findByRole('button', { name: '황 한자 바꾸기' })).toHaveTextContent('皇')
+  expect(screen.getByRole('button', { name: '보 한자 바꾸기' })).toHaveTextContent('甫')
 })
 
 test('성씨 표에 없는 성은 한자를 미리 고르지 않는다', async () => {

@@ -6,7 +6,6 @@ import PageIntro from '../components/PageIntro.jsx'
 
 const STORE_KEY = 'satto.name'
 const UNKNOWN = '_'
-const SHOW_FIRST = 24
 const LUCK = { won: '초년운', hyeong: '장년운', i: '중년운', jeong: '말년운' }
 
 const isNamePart = (v) => /^[가-힣]{1,2}$/.test(v)
@@ -64,46 +63,64 @@ function picksFromHanja(chars, hanja, dict) {
   return picks
 }
 
-function HanjaPicker({ syl, surname, options, picked, onPick, failed }) {
-  const [more, setMore] = useState(false)
-  const shown = more ? options : options.slice(0, SHOW_FIRST)
+// 글자 하나의 한자 선택. 펼친 줄은 한자를 모두 보여주고, 고르면 접혀서 고른 한자만 보여준다.
+function HanjaPicker({ syl, surname, options, picked, strokes, open, onOpen, onPick, failed }) {
+  const chosen = options.find((o) => o.char === picked)
   return (
-    <div className="hanja-row">
-      <div className="hanja-row-head">
-        <strong className="hanja-syl">{syl}</strong>
-        <span className="hanja-role">{surname ? '성' : '이름'}</span>
-      </div>
+    <div className={open ? 'hanja-row open' : 'hanja-row'}>
+      {open ? (
+        <div className="hanja-row-head">
+          <strong className="hanja-syl">{syl}</strong>
+          <span className="hanja-role">{surname ? '성' : '이름'} · 한자를 골라 주세요</span>
+        </div>
+      ) : (
+        <button
+          type="button"
+          className="hanja-summary"
+          aria-label={`${syl} 한자 ${picked == null ? '고르기' : '바꾸기'}`}
+          onClick={onOpen}
+        >
+          <strong className="hanja-syl">{syl}</strong>
+          {picked == null && <span className="hanja-summary-text muted">고르기 전</span>}
+          {chosen && (
+            <span className="hanja-summary-text">
+              <span className="hanja-summary-char">{chosen.char}</span>
+              {chosen.meaning || syl} · {chosen.strokes}획
+            </span>
+          )}
+          {picked === UNKNOWN && <span className="hanja-summary-text">모름 · 한글 {strokes}획</span>}
+          <span className="hanja-summary-action">{picked == null ? '고르기' : '바꾸기'}</span>
+        </button>
+      )}
       {options.length === 0 && !failed && (
         <p className="hint">{`'${syl}'`}에 등록된 인명용 한자가 없어 한글 획수로 계산합니다</p>
       )}
-      <div className="hanja-chips" role="group" aria-label={`${syl} 한자 선택`}>
-        {shown.map((o) => (
+      {open && (
+        <div className="hanja-chips" role="group" aria-label={`${syl} 한자 선택`}>
+          {options.map((o) => (
+            <button
+              key={o.char}
+              type="button"
+              className={picked === o.char ? 'hanja-chip active' : 'hanja-chip'}
+              aria-pressed={picked === o.char}
+              title={o.meaning}
+              onClick={() => onPick(o.char)}
+            >
+              <span className="hanja-char">{o.char}</span>
+              <span className="hanja-meta">{o.meaning || syl}</span>
+              <span className="hanja-meta">{o.strokes}획</span>
+            </button>
+          ))}
           <button
-            key={o.char}
             type="button"
-            className={picked === o.char ? 'hanja-chip active' : 'hanja-chip'}
-            aria-pressed={picked === o.char}
-            title={o.meaning}
-            onClick={() => onPick(o.char)}
+            className={picked === UNKNOWN ? 'hanja-chip unknown active' : 'hanja-chip unknown'}
+            aria-pressed={picked === UNKNOWN}
+            onClick={() => onPick(UNKNOWN)}
           >
-            <span className="hanja-char">{o.char}</span>
-            <span className="hanja-meta">{o.meaning || syl} · {o.strokes}획</span>
+            모름
           </button>
-        ))}
-        <button
-          type="button"
-          className={picked === UNKNOWN ? 'hanja-chip unknown active' : 'hanja-chip unknown'}
-          aria-pressed={picked === UNKNOWN}
-          onClick={() => onPick(UNKNOWN)}
-        >
-          모름
-        </button>
-        {options.length > SHOW_FIRST && (
-          <button type="button" className="hanja-more" onClick={() => setMore(!more)}>
-            {more ? '접기' : `더 보기 (${options.length - SHOW_FIRST})`}
-          </button>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -123,6 +140,8 @@ export function NamePage({ loadDict = loadHanjaDict }) {
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const [dict, setDict] = useState(null)
   const [failed, setFailed] = useState(false)
+  // 펼쳐 둔 글자. 없으면 아직 고르지 않은 첫 글자를 펼친다
+  const [openKey, setOpenKey] = useState(null)
 
   useEffect(() => {
     let alive = true
@@ -163,6 +182,7 @@ export function NamePage({ loadDict = loadHanjaDict }) {
     const option = options.find((o) => o.char === picked)
     return { ...c, options, picked, strokes: option ? option.strokes : hangulStrokes(c.syl) }
   })
+  const openRow = rows.find((r) => r.key === openKey) ?? rows.find((r) => r.picked == null)
   const ready = valid && !loading && rows.every((r) => r.picked != null)
   const result = ready
     ? nameScore(rows.filter((r) => r.surname).map((r) => r.strokes), rows.filter((r) => !r.surname).map((r) => r.strokes))
@@ -191,8 +211,15 @@ export function NamePage({ loadDict = loadHanjaDict }) {
             surname={r.surname}
             options={r.options}
             picked={r.picked}
+            strokes={r.strokes}
             failed={failed}
-            onPick={(c) => { setTouched(true); setPicks((p) => ({ ...p, [r.key]: c })) }}
+            open={r === openRow}
+            onOpen={() => setOpenKey(r.key)}
+            onPick={(c) => {
+              setTouched(true)
+              setPicks((p) => ({ ...p, [r.key]: c }))
+              setOpenKey(null)
+            }}
           />
         ))}
       </div>
