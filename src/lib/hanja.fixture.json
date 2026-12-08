@@ -1,0 +1,1445 @@
+{
+"source": "미래작명 표시 획수 중 원획 규칙과 일치한 글자. 穩은 미래작명이 '은' 아래에 두었으나 실제 음은 '온'이라 뺐다",
+"chars": {
+"眷": {
+"syl": "권",
+"strokes": 11,
+"surname": true
+},
+"瓚": {
+"syl": "찬",
+"strokes": 24,
+"surname": false
+},
+"禧": {
+"syl": "희",
+"strokes": 17,
+"surname": false
+},
+"殿": {
+"syl": "전",
+"strokes": 13,
+"surname": true
+},
+"珠": {
+"syl": "주",
+"strokes": 11,
+"surname": false
+},
+"藝": {
+"syl": "예",
+"strokes": 21,
+"surname": false
+},
+"崔": {
+"syl": "최",
+"strokes": 11,
+"surname": true
+},
+"在": {
+"syl": "재",
+"strokes": 6,
+"surname": false
+},
+"乎": {
+"syl": "호",
+"strokes": 5,
+"surname": false
+},
+"烘": {
+"syl": "홍",
+"strokes": 10,
+"surname": true
+},
+"建": {
+"syl": "건",
+"strokes": 9,
+"surname": false
+},
+"裁": {
+"syl": "재",
+"strokes": 12,
+"surname": false
+},
+"金": {
+"syl": "김",
+"strokes": 8,
+"surname": true
+},
+"潾": {
+"syl": "린",
+"strokes": 16,
+"surname": false
+},
+"眩": {
+"syl": "현",
+"strokes": 10,
+"surname": false
+},
+"輪": {
+"syl": "윤",
+"strokes": 15,
+"surname": true
+},
+"旗": {
+"syl": "기",
+"strokes": 14,
+"surname": false
+},
+"準": {
+"syl": "준",
+"strokes": 14,
+"surname": false
+},
+"勸": {
+"syl": "권",
+"strokes": 20,
+"surname": true
+},
+"洞": {
+"syl": "동",
+"strokes": 10,
+"surname": false
+},
+"澍": {
+"syl": "주",
+"strokes": 16,
+"surname": false
+},
+"琳": {
+"syl": "임",
+"strokes": 13,
+"surname": true
+},
+"始": {
+"syl": "시",
+"strokes": 8,
+"surname": false
+},
+"閔": {
+"syl": "민",
+"strokes": 12,
+"surname": false
+},
+"庄": {
+"syl": "장",
+"strokes": 6,
+"surname": true
+},
+"汰": {
+"syl": "태",
+"strokes": 8,
+"surname": false
+},
+"璨": {
+"syl": "찬",
+"strokes": 18,
+"surname": false
+},
+"限": {
+"syl": "한",
+"strokes": 14,
+"surname": true
+},
+"辰": {
+"syl": "진",
+"strokes": 7,
+"surname": false
+},
+"埰": {
+"syl": "채",
+"strokes": 11,
+"surname": false
+},
+"典": {
+"syl": "전",
+"strokes": 8,
+"surname": true
+},
+"淘": {
+"syl": "도",
+"strokes": 12,
+"surname": false
+},
+"乾": {
+"syl": "건",
+"strokes": 11,
+"surname": false
+},
+"莘": {
+"syl": "신",
+"strokes": 13,
+"surname": true
+},
+"玄": {
+"syl": "현",
+"strokes": 5,
+"surname": false
+},
+"焌": {
+"syl": "준",
+"strokes": 11,
+"surname": false
+},
+"朝": {
+"syl": "조",
+"strokes": 12,
+"surname": true
+},
+"摯": {
+"syl": "지",
+"strokes": 15,
+"surname": false
+},
+"掃": {
+"syl": "소",
+"strokes": 12,
+"surname": false
+},
+"墅": {
+"syl": "서",
+"strokes": 14,
+"surname": true
+},
+"槻": {
+"syl": "규",
+"strokes": 15,
+"surname": false
+},
+"帳": {
+"syl": "장",
+"strokes": 11,
+"surname": true
+},
+"羅": {
+"syl": "나",
+"strokes": 20,
+"surname": false
+},
+"又": {
+"syl": "우",
+"strokes": 2,
+"surname": false
+},
+"庶": {
+"syl": "서",
+"strokes": 11,
+"surname": false
+},
+"厦": {
+"syl": "하",
+"strokes": 12,
+"surname": false
+},
+"娟": {
+"syl": "연",
+"strokes": 10,
+"surname": false
+},
+"旨": {
+"syl": "지",
+"strokes": 6,
+"surname": false
+},
+"羲": {
+"syl": "희",
+"strokes": 16,
+"surname": false
+},
+"頌": {
+"syl": "송",
+"strokes": 13,
+"surname": true
+},
+"宙": {
+"syl": "주",
+"strokes": 8,
+"surname": false
+},
+"渽": {
+"syl": "재",
+"strokes": 13,
+"surname": false
+},
+"定": {
+"syl": "정",
+"strokes": 8,
+"surname": true
+},
+"泰": {
+"syl": "태",
+"strokes": 9,
+"surname": false
+},
+"率": {
+"syl": "율",
+"strokes": 11,
+"surname": false
+},
+"肇": {
+"syl": "조",
+"strokes": 14,
+"surname": true
+},
+"玟": {
+"syl": "민",
+"strokes": 9,
+"surname": false
+},
+"訓": {
+"syl": "훈",
+"strokes": 10,
+"surname": false
+},
+"調": {
+"syl": "조",
+"strokes": 15,
+"surname": true
+},
+"芮": {
+"syl": "예",
+"strokes": 10,
+"surname": false
+},
+"件": {
+"syl": "건",
+"strokes": 6,
+"surname": false
+},
+"利": {
+"syl": "이",
+"strokes": 7,
+"surname": true
+},
+"壽": {
+"syl": "수",
+"strokes": 14,
+"surname": false
+},
+"元": {
+"syl": "원",
+"strokes": 4,
+"surname": false
+},
+"紅": {
+"syl": "홍",
+"strokes": 9,
+"surname": true
+},
+"拏": {
+"syl": "나",
+"strokes": 9,
+"surname": false
+},
+"英": {
+"syl": "영",
+"strokes": 11,
+"surname": false
+},
+"珀": {
+"syl": "박",
+"strokes": 10,
+"surname": true
+},
+"銅": {
+"syl": "동",
+"strokes": 14,
+"surname": false
+},
+"娛": {
+"syl": "오",
+"strokes": 10,
+"surname": true
+},
+"兒": {
+"syl": "아",
+"strokes": 8,
+"surname": false
+},
+"璿": {
+"syl": "선",
+"strokes": 19,
+"surname": false
+},
+"滉": {
+"syl": "황",
+"strokes": 14,
+"surname": true
+},
+"規": {
+"syl": "규",
+"strokes": 11,
+"surname": false
+},
+"涓": {
+"syl": "연",
+"strokes": 11,
+"surname": false
+},
+"稔": {
+"syl": "임",
+"strokes": 13,
+"surname": true
+},
+"晋": {
+"syl": "진",
+"strokes": 10,
+"surname": false
+},
+"琁": {
+"syl": "선",
+"strokes": 12,
+"surname": false
+},
+"鋼": {
+"syl": "강",
+"strokes": 16,
+"surname": true
+},
+"纂": {
+"syl": "찬",
+"strokes": 20,
+"surname": false
+},
+"嗾": {
+"syl": "주",
+"strokes": 14,
+"surname": false
+},
+"杞": {
+"syl": "기",
+"strokes": 7,
+"surname": false
+},
+"尤": {
+"syl": "우",
+"strokes": 4,
+"surname": false
+},
+"最": {
+"syl": "최",
+"strokes": 12,
+"surname": true
+},
+"綵": {
+"syl": "채",
+"strokes": 14,
+"surname": false
+},
+"樟": {
+"syl": "장",
+"strokes": 15,
+"surname": true
+},
+"兌": {
+"syl": "태",
+"strokes": 7,
+"surname": false
+},
+"器": {
+"syl": "기",
+"strokes": 16,
+"surname": false
+},
+"剛": {
+"syl": "강",
+"strokes": 10,
+"surname": true
+},
+"絢": {
+"syl": "현",
+"strokes": 12,
+"surname": false
+},
+"挻": {
+"syl": "연",
+"strokes": 11,
+"surname": false
+},
+"虹": {
+"syl": "홍",
+"strokes": 9,
+"surname": true
+},
+"顯": {
+"syl": "현",
+"strokes": 23,
+"surname": false
+},
+"熏": {
+"syl": "훈",
+"strokes": 14,
+"surname": false
+},
+"移": {
+"syl": "이",
+"strokes": 11,
+"surname": true
+},
+"瑞": {
+"syl": "서",
+"strokes": 14,
+"surname": false
+},
+"倪": {
+"syl": "예",
+"strokes": 10,
+"surname": false
+},
+"電": {
+"syl": "전",
+"strokes": 13,
+"surname": true
+},
+"軟": {
+"syl": "연",
+"strokes": 11,
+"surname": false
+},
+"釪": {
+"syl": "우",
+"strokes": 11,
+"surname": false
+},
+"閒": {
+"syl": "한",
+"strokes": 12,
+"surname": true
+},
+"冬": {
+"syl": "동",
+"strokes": 5,
+"surname": false
+},
+"尹": {
+"syl": "윤",
+"strokes": 4,
+"surname": false
+},
+"呼": {
+"syl": "호",
+"strokes": 8,
+"surname": false
+},
+"惶": {
+"syl": "황",
+"strokes": 13,
+"surname": true
+},
+"炫": {
+"syl": "현",
+"strokes": 9,
+"surname": false
+},
+"博": {
+"syl": "박",
+"strokes": 12,
+"surname": true
+},
+"決": {
+"syl": "결",
+"strokes": 8,
+"surname": false
+},
+"呈": {
+"syl": "정",
+"strokes": 7,
+"surname": true
+},
+"奈": {
+"syl": "나",
+"strokes": 8,
+"surname": false
+},
+"淪": {
+"syl": "윤",
+"strokes": 12,
+"surname": false
+},
+"璞": {
+"syl": "박",
+"strokes": 17,
+"surname": true
+},
+"邰": {
+"syl": "태",
+"strokes": 12,
+"surname": false
+},
+"俊": {
+"syl": "준",
+"strokes": 9,
+"surname": false
+},
+"弘": {
+"syl": "홍",
+"strokes": 5,
+"surname": true
+},
+"律": {
+"syl": "율",
+"strokes": 9,
+"surname": false
+},
+"同": {
+"syl": "동",
+"strokes": 6,
+"surname": false
+},
+"撲": {
+"syl": "박",
+"strokes": 16,
+"surname": true
+},
+"濱": {
+"syl": "빈",
+"strokes": 18,
+"surname": false
+},
+"晨": {
+"syl": "신",
+"strokes": 11,
+"surname": true
+},
+"童": {
+"syl": "동",
+"strokes": 12,
+"surname": false
+},
+"淞": {
+"syl": "송",
+"strokes": 12,
+"surname": true
+},
+"瑀": {
+"syl": "우",
+"strokes": 14,
+"surname": false
+},
+"淋": {
+"syl": "임",
+"strokes": 12,
+"surname": true
+},
+"企": {
+"syl": "기",
+"strokes": 6,
+"surname": false
+},
+"佑": {
+"syl": "우",
+"strokes": 7,
+"surname": false
+},
+"視": {
+"syl": "시",
+"strokes": 12,
+"surname": false
+},
+"仙": {
+"syl": "선",
+"strokes": 5,
+"surname": false
+},
+"晤": {
+"syl": "오",
+"strokes": 11,
+"surname": true
+},
+"壺": {
+"syl": "호",
+"strokes": 12,
+"surname": false
+},
+"崗": {
+"syl": "강",
+"strokes": 11,
+"surname": true
+},
+"那": {
+"syl": "나",
+"strokes": 11,
+"surname": false
+},
+"財": {
+"syl": "재",
+"strokes": 10,
+"surname": false
+},
+"玭": {
+"syl": "빈",
+"strokes": 9,
+"surname": false
+},
+"綢": {
+"syl": "주",
+"strokes": 14,
+"surname": false
+},
+"組": {
+"syl": "조",
+"strokes": 11,
+"surname": true
+},
+"轅": {
+"syl": "원",
+"strokes": 17,
+"surname": false
+},
+"聿": {
+"syl": "율",
+"strokes": 6,
+"surname": false
+},
+"曹": {
+"syl": "조",
+"strokes": 11,
+"surname": true
+},
+"沿": {
+"syl": "연",
+"strokes": 9,
+"surname": false
+},
+"裝": {
+"syl": "장",
+"strokes": 13,
+"surname": true
+},
+"夏": {
+"syl": "하",
+"strokes": 10,
+"surname": false
+},
+"潮": {
+"syl": "조",
+"strokes": 16,
+"surname": true
+},
+"漢": {
+"syl": "한",
+"strokes": 15,
+"surname": true
+},
+"宣": {
+"syl": "선",
+"strokes": 9,
+"surname": false
+},
+"已": {
+"syl": "이",
+"strokes": 3,
+"surname": true
+},
+"勳": {
+"syl": "훈",
+"strokes": 16,
+"surname": false
+},
+"錤": {
+"syl": "기",
+"strokes": 16,
+"surname": false
+},
+"午": {
+"syl": "오",
+"strokes": 4,
+"surname": true
+},
+"胡": {
+"syl": "호",
+"strokes": 11,
+"surname": false
+},
+"逵": {
+"syl": "규",
+"strokes": 15,
+"surname": false
+},
+"圈": {
+"syl": "권",
+"strokes": 11,
+"surname": true
+},
+"紬": {
+"syl": "주",
+"strokes": 11,
+"surname": false
+},
+"畯": {
+"syl": "준",
+"strokes": 12,
+"surname": false
+},
+"崙": {
+"syl": "윤",
+"strokes": 11,
+"surname": true
+},
+"首": {
+"syl": "수",
+"strokes": 9,
+"surname": false
+},
+"持": {
+"syl": "지",
+"strokes": 10,
+"surname": false
+},
+"訣": {
+"syl": "결",
+"strokes": 11,
+"surname": false
+},
+"亞": {
+"syl": "아",
+"strokes": 8,
+"surname": false
+},
+"檳": {
+"syl": "빈",
+"strokes": 18,
+"surname": false
+},
+"芸": {
+"syl": "예",
+"strokes": 10,
+"surname": false
+},
+"異": {
+"syl": "이",
+"strokes": 11,
+"surname": true
+},
+"詣": {
+"syl": "예",
+"strokes": 13,
+"surname": false
+},
+"縝": {
+"syl": "진",
+"strokes": 16,
+"surname": false
+},
+"案": {
+"syl": "안",
+"strokes": 10,
+"surname": true
+},
+"渲": {
+"syl": "선",
+"strokes": 13,
+"surname": false
+},
+"拍": {
+"syl": "박",
+"strokes": 9,
+"surname": true
+},
+"趙": {
+"syl": "조",
+"strokes": 14,
+"surname": true
+},
+"緡": {
+"syl": "민",
+"strokes": 15,
+"surname": false
+},
+"卷": {
+"syl": "권",
+"strokes": 8,
+"surname": true
+},
+"游": {
+"syl": "유",
+"strokes": 13,
+"surname": false
+},
+"爰": {
+"syl": "원",
+"strokes": 9,
+"surname": false
+},
+"垣": {
+"syl": "원",
+"strokes": 9,
+"surname": false
+},
+"赫": {
+"syl": "혁",
+"strokes": 14,
+"surname": false
+},
+"誦": {
+"syl": "송",
+"strokes": 14,
+"surname": true
+},
+"幼": {
+"syl": "유",
+"strokes": 5,
+"surname": false
+},
+"顔": {
+"syl": "안",
+"strokes": 18,
+"surname": true
+},
+"禹": {
+"syl": "우",
+"strokes": 9,
+"surname": false
+},
+"栖": {
+"syl": "서",
+"strokes": 10,
+"surname": true
+},
+"西": {
+"syl": "서",
+"strokes": 6,
+"surname": false
+},
+"暑": {
+"syl": "서",
+"strokes": 13,
+"surname": true
+},
+"睿": {
+"syl": "예",
+"strokes": 14,
+"surname": false
+},
+"璜": {
+"syl": "황",
+"strokes": 17,
+"surname": true
+},
+"綏": {
+"syl": "수",
+"strokes": 13,
+"surname": false
+},
+"麟": {
+"syl": "린",
+"strokes": 23,
+"surname": false
+},
+"琠": {
+"syl": "전",
+"strokes": 13,
+"surname": true
+},
+"荏": {
+"syl": "임",
+"strokes": 12,
+"surname": true
+},
+"殷": {
+"syl": "은",
+"strokes": 10,
+"surname": false
+},
+"蔣": {
+"syl": "장",
+"strokes": 17,
+"surname": true
+},
+"淏": {
+"syl": "호",
+"strokes": 12,
+"surname": false
+},
+"停": {
+"syl": "정",
+"strokes": 11,
+"surname": true
+},
+"潔": {
+"syl": "결",
+"strokes": 16,
+"surname": false
+},
+"胥": {
+"syl": "서",
+"strokes": 11,
+"surname": true
+},
+"遐": {
+"syl": "하",
+"strokes": 16,
+"surname": false
+},
+"申": {
+"syl": "신",
+"strokes": 5,
+"surname": true
+},
+"准": {
+"syl": "준",
+"strokes": 10,
+"surname": false
+},
+"送": {
+"syl": "송",
+"strokes": 13,
+"surname": true
+},
+"奎": {
+"syl": "규",
+"strokes": 9,
+"surname": false
+},
+"懸": {
+"syl": "현",
+"strokes": 20,
+"surname": false
+},
+"奕": {
+"syl": "혁",
+"strokes": 9,
+"surname": false
+},
+"所": {
+"syl": "소",
+"strokes": 8,
+"surname": false
+},
+"舒": {
+"syl": "서",
+"strokes": 12,
+"surname": false
+},
+"旋": {
+"syl": "선",
+"strokes": 11,
+"surname": false
+},
+"怡": {
+"syl": "이",
+"strokes": 9,
+"surname": true
+},
+"主": {
+"syl": "주",
+"strokes": 5,
+"surname": false
+},
+"銖": {
+"syl": "수",
+"strokes": 14,
+"surname": false
+},
+"瀚": {
+"syl": "한",
+"strokes": 20,
+"surname": true
+},
+"潤": {
+"syl": "윤",
+"strokes": 16,
+"surname": false
+},
+"革": {
+"syl": "혁",
+"strokes": 9,
+"surname": false
+},
+"助": {
+"syl": "조",
+"strokes": 7,
+"surname": true
+},
+"姓": {
+"syl": "성",
+"strokes": 8,
+"surname": false
+},
+"鞍": {
+"syl": "안",
+"strokes": 15,
+"surname": true
+},
+"隣": {
+"syl": "린",
+"strokes": 20,
+"surname": false
+},
+"苑": {
+"syl": "원",
+"strokes": 11,
+"surname": false
+},
+"梧": {
+"syl": "오",
+"strokes": 11,
+"surname": true
+},
+"汭": {
+"syl": "예",
+"strokes": 8,
+"surname": false
+},
+"洧": {
+"syl": "유",
+"strokes": 10,
+"surname": false
+},
+"祚": {
+"syl": "조",
+"strokes": 10,
+"surname": true
+},
+"跳": {
+"syl": "도",
+"strokes": 13,
+"surname": false
+},
+"敍": {
+"syl": "서",
+"strokes": 11,
+"surname": false
+},
+"沇": {
+"syl": "연",
+"strokes": 8,
+"surname": false
+},
+"輳": {
+"syl": "주",
+"strokes": 16,
+"surname": false
+},
+"閨": {
+"syl": "규",
+"strokes": 14,
+"surname": false
+},
+"浚": {
+"syl": "준",
+"strokes": 11,
+"surname": false
+},
+"姜": {
+"syl": "강",
+"strokes": 9,
+"surname": true
+},
+"河": {
+"syl": "하",
+"strokes": 9,
+"surname": false
+},
+"園": {
+"syl": "원",
+"strokes": 13,
+"surname": false
+},
+"董": {
+"syl": "동",
+"strokes": 15,
+"surname": false
+},
+"都": {
+"syl": "도",
+"strokes": 16,
+"surname": false
+},
+"儒": {
+"syl": "유",
+"strokes": 16,
+"surname": false
+},
+"朱": {
+"syl": "주",
+"strokes": 6,
+"surname": false
+},
+"支": {
+"syl": "지",
+"strokes": 4,
+"surname": false
+},
+"禮": {
+"syl": "예",
+"strokes": 18,
+"surname": false
+},
+"序": {
+"syl": "서",
+"strokes": 7,
+"surname": false
+},
+"焄": {
+"syl": "훈",
+"strokes": 11,
+"surname": false
+},
+"永": {
+"syl": "영",
+"strokes": 5,
+"surname": false
+},
+"燻": {
+"syl": "훈",
+"strokes": 18,
+"surname": false
+},
+"弦": {
+"syl": "현",
+"strokes": 8,
+"surname": false
+},
+"杖": {
+"syl": "장",
+"strokes": 7,
+"surname": true
+},
+"址": {
+"syl": "지",
+"strokes": 7,
+"surname": false
+},
+"楹": {
+"syl": "영",
+"strokes": 13,
+"surname": false
+},
+"泳": {
+"syl": "영",
+"strokes": 9,
+"surname": false
+},
+"丈": {
+"syl": "장",
+"strokes": 3,
+"surname": true
+},
+"棲": {
+"syl": "서",
+"strokes": 12,
+"surname": false
+},
+"盈": {
+"syl": "영",
+"strokes": 9,
+"surname": false
+},
+"鈗": {
+"syl": "윤",
+"strokes": 12,
+"surname": true
+},
+"薰": {
+"syl": "훈",
+"strokes": 20,
+"surname": false
+},
+"胤": {
+"syl": "윤",
+"strokes": 11,
+"surname": true
+},
+"銳": {
+"syl": "예",
+"strokes": 15,
+"surname": false
+},
+"洙": {
+"syl": "수",
+"strokes": 10,
+"surname": false
+},
+"渶": {
+"syl": "영",
+"strokes": 13,
+"surname": false
+},
+"綱": {
+"syl": "강",
+"strokes": 14,
+"surname": true
+},
+"眞": {
+"syl": "진",
+"strokes": 10,
+"surname": false
+},
+"手": {
+"syl": "수",
+"strokes": 4,
+"surname": false
+},
+"長": {
+"syl": "장",
+"strokes": 8,
+"surname": true
+},
+"彫": {
+"syl": "조",
+"strokes": 11,
+"surname": true
+},
+"雋": {
+"syl": "준",
+"strokes": 13,
+"surname": false
+},
+"恕": {
+"syl": "서",
+"strokes": 10,
+"surname": false
+},
+"例": {
+"syl": "예",
+"strokes": 8,
+"surname": false
+},
+"貳": {
+"syl": "이",
+"strokes": 12,
+"surname": true
+},
+"然": {
+"syl": "연",
+"strokes": 12,
+"surname": false
+},
+"秀": {
+"syl": "수",
+"strokes": 7,
+"surname": false
+},
+"榮": {
+"syl": "영",
+"strokes": 14,
+"surname": false
+},
+"旼": {
+"syl": "민",
+"strokes": 8,
+"surname": false
+},
+"壬": {
+"syl": "임",
+"strokes": 4,
+"surname": true
+},
+"地": {
+"syl": "지",
+"strokes": 6,
+"surname": false
+},
+"廈": {
+"syl": "하",
+"strokes": 13,
+"surname": false
+},
+"迫": {
+"syl": "박",
+"strokes": 12,
+"surname": true
+},
+"珍": {
+"syl": "진",
+"strokes": 10,
+"surname": false
+},
+"洹": {
+"syl": "원",
+"strokes": 10,
+"surname": false
+},
+"書": {
+"syl": "서",
+"strokes": 10,
+"surname": false
+},
+"現": {
+"syl": "현",
+"strokes": 12,
+"surname": false
+},
+"鉉": {
+"syl": "현",
+"strokes": 13,
+"surname": false
+},
+"彬": {
+"syl": "빈",
+"strokes": 11,
+"surname": false
+},
+"奫": {
+"syl": "윤",
+"strokes": 15,
+"surname": true
+},
+"二": {
+"syl": "이",
+"strokes": 2,
+"surname": true
+},
+"秦": {
+"syl": "진",
+"strokes": 10,
+"surname": false
+},
+"玗": {
+"syl": "우",
+"strokes": 8,
+"surname": false
+},
+"旻": {
+"syl": "민",
+"strokes": 8,
+"surname": false
+},
+"岡": {
+"syl": "강",
+"strokes": 8,
+"surname": true
+},
+"好": {
+"syl": "호",
+"strokes": 6,
+"surname": false
+},
+"敏": {
+"syl": "민",
+"strokes": 11,
+"surname": false
+},
+"硏": {
+"syl": "연",
+"strokes": 11,
+"surname": false
+},
+"預": {
+"syl": "예",
+"strokes": 13,
+"surname": false
+},
+"爀": {
+"syl": "혁",
+"strokes": 18,
+"surname": false
+},
+"津": {
+"syl": "진",
+"strokes": 10,
+"surname": false
+},
+"玹": {
+"syl": "현",
+"strokes": 10,
+"surname": false
+},
+"沚": {
+"syl": "지",
+"strokes": 8,
+"surname": false
+}
+}
+}
