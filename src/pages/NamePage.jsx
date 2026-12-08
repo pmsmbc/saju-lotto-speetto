@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { nameScore, hangulStrokes } from '../lib/name-score.js'
-import { hanjaOptions, loadHanjaDict } from '../lib/hanja.js'
+import { hanjaOptions, loadHanjaDict, surnameDefaults } from '../lib/hanja.js'
 import ShareButton from '../components/ShareButton.jsx'
 import PageIntro from '../components/PageIntro.jsx'
 
@@ -128,12 +128,15 @@ export function NamePage({ loadDict = loadHanjaDict }) {
   const valid = isNamePart(sur) && isNamePart(given)
   const loading = !dict && !failed
   const chars = valid ? syllablesOf(sur, given) : []
-  const rows = chars.map((c) => {
+  const surDefaults = valid ? surnameDefaults(sur) : []
+  const rows = chars.map((c, i) => {
     const options = dict ? hanjaOptions(dict, c.syl, { surname: c.surname }) : []
-    // 고르지 않은 글자: 한자가 없으면 모름, 성은 가장 흔한 성씨 한자
+    // 저장·공유된 선택이라도 지금 사전에 있는 한자(또는 모름)일 때만 쓴다
     let picked = picks[c.key]
+    if (picked !== UNKNOWN && !options.some((o) => o.char === picked)) picked = null
+    // 고르지 않은 글자: 한자가 없으면 모름, 성은 성씨 표에 있는 한자
     if (picked == null && (failed || (dict && options.length === 0))) picked = UNKNOWN
-    if (picked == null && c.surname && options.length) picked = options[0].char
+    if (picked == null && c.surname && options.some((o) => o.char === surDefaults[i])) picked = surDefaults[i]
     const option = options.find((o) => o.char === picked)
     return { ...c, options, picked, strokes: option ? option.strokes : hangulStrokes(c.syl) }
   })

@@ -14,6 +14,19 @@ const SURNAME_HANJA = {
   궁: '宮', 갈: '葛', 독: '獨',
 }
 
+// 두 글자 성(복성)은 글자마다가 아니라 성 전체로 한자가 정해진다
+const COMPOUND_SURNAME = {
+  남궁: '南宮', 황보: '皇甫', 제갈: '諸葛', 선우: '鮮于', 사공: '司空', 서문: '西門', 독고: '獨孤', 동방: '東方',
+}
+
+// 성 자리에 미리 골라 둘 한자(글자별). 확실하지 않은 글자는 null로 두어 사용자가 고르게 한다.
+export function surnameDefaults(sur) {
+  const syls = [...sur]
+  if (COMPOUND_SURNAME[sur]) return [...COMPOUND_SURNAME[sur]]
+  if (syls.length !== 1) return syls.map(() => null)
+  return [SURNAME_HANJA[sur]?.[0] ?? null]
+}
+
 export function hanjaOptions(dict, syllable, { surname = false } = {}) {
   const list = dict?.r?.[syllable]
   if (!list) return []

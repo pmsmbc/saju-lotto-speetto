@@ -9,6 +9,9 @@ const DICT = {
     김: [['金', 8, '쇠 김']],
     민: [['民', 5, '백성 민'], ['旻', 8, '하늘 민']],
     준: [['俊', 9, '준걸 준']],
+    황: [['黃', 12, '누를 황'], ['皇', 9, '임금 황']],
+    보: [['步', 7, '걸음 보'], ['甫', 7, '클 보']],
+    빈: [['貧', 11, '가난할 빈'], ['彬', 11, '빛날 빈']],
   },
 }
 const okDict = () => Promise.resolve(DICT)
@@ -94,4 +97,32 @@ test('공유 링크의 한자가 맞지 않으면 한자 선택 없이 시작한
   render(<NamePage loadDict={okDict} />)
   expect(await screen.findByRole('button', { name: /民/ })).toHaveAttribute('aria-pressed', 'false')
   expect(screen.queryByTestId('name-result')).toBeNull()
+})
+
+test('저장된 한자가 사전에 없으면 고르지 않은 것으로 본다', async () => {
+  localStorage.setItem('satto.name', JSON.stringify({ sur: '김', given: '민준', picks: { '1:민': '<b>x</b>', '2:준': '俊' } }))
+  render(<NamePage loadDict={okDict} />)
+  expect(await screen.findByRole('button', { name: /民/ })).toHaveAttribute('aria-pressed', 'false')
+  expect(screen.queryByTestId('name-result')).toBeNull()
+})
+
+test('사전을 못 불러오면 저장된 한자 대신 모름으로 계산한다', async () => {
+  localStorage.setItem('satto.name', JSON.stringify({ sur: '김', given: '민준', picks: { '0:김': '金', '1:민': '民', '2:준': '俊' } }))
+  render(<NamePage loadDict={() => Promise.reject(new Error('x'))} />)
+  const result = await screen.findByTestId('name-result')
+  expect(result).toHaveTextContent('참고용')
+  expect(result).not.toHaveTextContent('金')
+})
+
+test('복성은 성 전체로 한자를 미리 고른다 (황보 → 皇甫)', async () => {
+  render(<NamePage loadDict={okDict} />)
+  typeName('황보', '민')
+  expect(await screen.findByRole('button', { name: /皇/ })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('button', { name: /甫/ })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('성씨 표에 없는 성은 한자를 미리 고르지 않는다', async () => {
+  render(<NamePage loadDict={okDict} />)
+  typeName('빈', '민')
+  expect(await screen.findByRole('button', { name: /貧/ })).toHaveAttribute('aria-pressed', 'false')
 })
