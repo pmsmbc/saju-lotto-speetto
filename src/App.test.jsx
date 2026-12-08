@@ -27,11 +27,11 @@ test('대메뉴는 사주/로또/스피또/꿈해몽·상식 4개', () => {
   expect(labels).toEqual(['사주', '로또', '스피또', '꿈해몽·상식'])
 })
 
-test('사주 대메뉴의 하위: 오늘의 운세, 궁합', () => {
+test('사주 대메뉴의 하위: 오늘의 운세, 궁합, 이름점수', () => {
   mockFetch()
   render(<App />)
   const subs = [...document.querySelectorAll('.sub-tab')].map((b) => b.textContent)
-  expect(subs).toEqual(['오늘의 운세', '궁합'])
+  expect(subs).toEqual(['오늘의 운세', '궁합', '이름점수'])
 })
 
 test('궁합 하위 탭 클릭 시 궁합 입력 화면 표시', () => {
@@ -82,6 +82,15 @@ test('/gunghap 경로로 접속하면 궁합 화면을 보여준다', () => {
   window.history.pushState({}, '', '/gunghap')
   render(<App />)
   expect(screen.getByText(/생년월일을 입력하면 궁합/)).toBeInTheDocument()
+  window.history.pushState({}, '', '/')
+})
+
+test('/name/ 경로로 접속하면 이름점수 화면을 보여준다', () => {
+  mockFetch()
+  window.history.pushState({}, '', '/name/')
+  render(<App />)
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('이름 점수 보기')
+  expect(screen.getByLabelText('이름')).toBeInTheDocument()
   window.history.pushState({}, '', '/')
 })
 
@@ -177,7 +186,7 @@ test('상단 메뉴와 하위 탭은 href가 있는 링크다', () => {
   expect(navs.map((el) => el.getAttribute('href'))).toEqual(['/unse/', '/zodiac/', '/speetto/', '/info/'])
   const subs = [...document.querySelectorAll('.sub-tab')]
   expect(subs.every((el) => el.tagName === 'A')).toBe(true)
-  expect(subs.map((el) => el.getAttribute('href'))).toEqual(['/unse/', '/gunghap/'])
+  expect(subs.map((el) => el.getAttribute('href'))).toEqual(['/unse/', '/gunghap/', '/name/'])
 })
 
 test('메뉴 링크를 클릭하면 전체 페이지 이동 없이 화면만 바꾼다', () => {
@@ -200,7 +209,7 @@ test('새 탭으로 열기(⌘·Ctrl 클릭)는 브라우저에 맡긴다', () =
 })
 
 // 헤더의 사이트 이름은 h1이 아니다. 화면마다 본문 제목 h1이 정확히 하나여야 한다.
-test.each(['/', '/gunghap/', '/zodiac/', '/saju/', '/lotto/', '/speetto/', '/info/', '/info/pig/', '/about/'])('%s 화면의 h1은 하나', (path) => {
+test.each(['/', '/gunghap/', '/name/', '/zodiac/', '/saju/', '/lotto/', '/speetto/', '/info/', '/info/pig/', '/about/'])('%s 화면의 h1은 하나', (path) => {
   mockFetch()
   window.history.pushState({}, '', path)
   render(<App />)

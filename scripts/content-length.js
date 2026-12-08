@@ -10,7 +10,7 @@ export function bodyChars(raw) {
   const body = raw.split(/^---$/m).slice(2).join('---')
   return body
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // 링크는 글자만 남긴다
-    .replace(/[#*>`\-]/g, ' ') // 마크다운 기호 제거
+    .replace(/[#*>`-]/g, ' ') // 마크다운 기호 제거
     .replace(/\s+/g, '') // 공백 제거
     .length
 }

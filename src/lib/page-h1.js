@@ -3,6 +3,7 @@
 export const PAGE_H1 = {
   fortune: '오늘의 운세',
   gunghap: '궁합 보기',
+  name: '이름 점수 보기',
   zodiac: '오늘의 띠별 행운 번호',
   sajunum: '사주 행운 번호',
   lottorec: '로또 번호 추천',

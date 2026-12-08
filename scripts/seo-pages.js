@@ -44,7 +44,7 @@ export function introHtml(id) {
 // 자바스크립트 없이도 개인정보처리방침·소개에 닿을 수 있게 한다.
 export function footerHtml() {
   const links = [
-    ['/', '오늘의 운세'], ['/gunghap/', '궁합'], ['/zodiac/', '띠별 번호'], ['/saju/', '사주 번호'],
+    ['/', '오늘의 운세'], ['/gunghap/', '궁합'], ['/name/', '이름점수'], ['/zodiac/', '띠별 번호'], ['/saju/', '사주 번호'],
     ['/lotto/', '로또 추천'], ['/lotto-stores/', '로또 1등 배출점'],
     ['/speetto/', '스피또 당첨 지역'], ['/info/', '꿈해몽·상식'],
   ]
@@ -279,7 +279,7 @@ function directoryHtml(articles) {
 ${groups.map((g) => `<h3>${esc(g.label)} ${g.items.length}편</h3>${list(g.items.map((a) => link(`/info/${a.slug}/`, shortName(a.title))))}`).join('\n')}`
 }
 
-export function staticPages({ articles, speetto, lotto, today }) {
+export function staticPages({ articles, today }) {
   // 허브·태그·홈에는 검색에 남긴 글만 잇는다. 뺀 글은 noindex인 /info/all/ 한 곳에서만 잇는다.
   const kept = articles.filter((a) => !a.noindex)
   const dreams = kept.filter((a) => (a.category ?? 'dream') === 'dream')
@@ -289,13 +289,6 @@ export function staticPages({ articles, speetto, lotto, today }) {
   const hidden = articles.length - kept.length
   const newest = latestArticles(articles, 8)
   const latestArticleDate = kept.map((a) => a.date).filter(Boolean).sort().at(-1) ?? today
-  const speettoLines = GAME_TABS.map((g) => {
-    const r = sellingWithRank1(speetto?.rounds, g.code)[0]
-    if (!r) return null
-    const areas = areaSummary(rank1StoresOf(speetto, g.name, r.round))
-    return `${link(`/speetto/${gameSlug(g.code)}/${r.round}/`, `${g.name} ${r.round}회`)} — 1등 ${r.rank1Total}장 중 ${r.rank1Remaining}장 남음${areas.length ? ` · 당첨 지역 ${esc(areas.join(', '))}` : ''}`
-  }).filter(Boolean)
-  const ld = lotto?.latestDraw
 
   return [
     {
@@ -334,6 +327,14 @@ ${directoryHtml(articles)}`,
       lastmod: '2026-09-15', changefreq: 'monthly',
       html: `<h1>${PAGE_H1.gunghap}</h1>
 ${introHtml('gunghap')}`,
+    },
+    {
+      path: 'name/',
+      title: '이름점수 - 한자 획수로 보는 원형이정 4격 이름 점수 | 사또',
+      description: '성과 이름을 입력하고 글자마다 한자를 고르면 원획 획수로 원격·형격·이격·정격 4격을 세워 100점 만점 이름점수를 계산합니다. 외자·복성도 지원합니다.',
+      lastmod: '2026-12-08', changefreq: 'monthly',
+      html: `<h1>${PAGE_H1.name}</h1>
+${introHtml('name')}`,
     },
     {
       path: 'zodiac/',

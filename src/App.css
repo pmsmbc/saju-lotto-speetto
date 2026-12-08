@@ -562,3 +562,37 @@ a.nav-tab.active:hover, a.sub-tab.active:hover, a.tag-chip.active:hover { color:
 @media (max-width: 420px) {
   .zodiac-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ---------- 이름점수 ---------- */
+.hanja-row { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
+.hanja-row-head { display: flex; align-items: baseline; gap: 8px; }
+.hanja-syl { font-size: var(--fs-title-s); color: var(--text-strong); }
+.hanja-role { font-size: var(--fs-caption); color: var(--text-muted); }
+.hanja-row .hint { margin: 0; }
+.hanja-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.hanja-chip {
+  display: inline-flex; flex-direction: column; align-items: center; min-width: 64px;
+  border: none; cursor: pointer; font: inherit; padding: 6px 8px; border-radius: 10px;
+  background: var(--surface-solid); color: var(--text-body);
+  box-shadow: inset 0 0 0 1px var(--surface-border);
+}
+.hanja-chip.active { background: var(--active-bg); color: var(--active-text); box-shadow: none; }
+.hanja-chip.unknown { justify-content: center; font-size: var(--fs-body-s); font-weight: 700; }
+.hanja-char { font-size: 22px; line-height: 1.2; }
+.hanja-meta { font-size: 11px; white-space: nowrap; opacity: 0.9; }
+.hanja-more { border: none; background: none; cursor: pointer; font: inherit; font-size: var(--fs-body-s); color: var(--text-muted); text-decoration: underline; }
+.name-title { margin: 0 0 6px; text-align: center; font-size: var(--fs-title-s); font-weight: 700; color: var(--text-strong); }
+.name-hanja { margin-left: 6px; color: var(--text-body); }
+.name-grids { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.name-grid {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border-radius: 10px;
+  background: var(--surface-solid); box-shadow: inset 0 0 0 1px var(--surface-border);
+}
+.name-grid-label { display: flex; flex-direction: column; align-items: center; font-size: var(--fs-caption); font-weight: 700; color: var(--text-muted); }
+.name-grid-label small { font-weight: 400; font-size: 11px; }
+.name-grid-num { font-size: var(--fs-title-m); font-weight: 800; color: var(--text-strong); }
+.name-grid-grade { font-size: var(--fs-caption); font-weight: 700; color: var(--text-body); }
+.name-grid.grade-길 .name-grid-grade { color: #7ee2a8; }
+.name-grid.grade-흉 .name-grid-grade { color: #ff8a8a; }
+.name-strokes { margin: 0 0 6px; text-align: center; font-size: var(--fs-caption); color: var(--text-muted); }
+.gunghap-result .hint { display: block; margin: 4px 0; text-align: center; }

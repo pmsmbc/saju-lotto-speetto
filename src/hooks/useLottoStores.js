@@ -12,6 +12,8 @@ export function useLottoStores() {
         return res.json()
       })
       .then((data) => {
+        // 판매점 목록이 없으면 형식이 깨진 데이터로 본다
+        if (!Array.isArray(data?.top)) throw new Error('bad data')
         if (!cancelled) setState({ loading: false, error: null, data })
       })
       .catch(() => {

@@ -11,16 +11,23 @@
     "test:watch": "vitest",
     "scrape": "node scripts/scrape-speetto.js",
     "scrape:push": "npm run scrape && git add public/data/speetto.json && git commit -m \"data: update speetto (로컬 스크래핑)\" && git push",
-    "scrape:lotto": "node scripts/scrape-lotto.js"
+    "scrape:lotto": "node scripts/scrape-lotto.js",
+    "hanja": "node scripts/build-hanja.js",
+    "lint": "eslint ."
   },
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@testing-library/jest-dom": "^6.4.8",
     "@testing-library/react": "^16.0.1",
     "@vitejs/plugin-react": "^4.3.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.15.0",
     "jsdom": "^25.0.0",
     "vite": "^5.4.0",
     "vitest": "^2.0.5"

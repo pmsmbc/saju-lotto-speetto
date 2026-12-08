@@ -234,7 +234,7 @@ export function InfoPage() {
             `'${query}' 검색 결과 ${visible.length}편`
           ) : tag ? (
             <>
-              '{query}'에 맞는 글이 <b>{tagById(tag).label}</b> 안에는 없어요.{' '}
+              {`'${query}'`}에 맞는 글이 <b>{tagById(tag).label}</b> 안에는 없어요.{' '}
               <button type="button" className="link-btn" onClick={() => changeTag(null)}>
                 전체에서 찾기
               </button>
