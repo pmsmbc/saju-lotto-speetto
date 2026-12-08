@@ -6,6 +6,7 @@ import ZodiacPage from './pages/ZodiacPage.jsx'
 import FortunePage from './pages/FortunePage.jsx'
 import GunghapPage from './pages/GunghapPage.jsx'
 import SajuPage from './pages/SajuPage.jsx'
+import NamePage from './pages/NamePage.jsx'
 import Footer from './components/Footer.jsx'
 import FloatingShare from './components/FloatingShare.jsx'
 import InfoPage from './pages/InfoPage.jsx'
@@ -18,6 +19,7 @@ import './App.css'
 const ROUTES = {
   '/unse': { menu: 'saju', tab: 'fortune' },
   '/gunghap': { menu: 'saju', tab: 'gunghap' },
+  '/name': { menu: 'saju', tab: 'name' },
   '/zodiac': { menu: 'lotto', tab: 'zodiac' },
   '/saju': { menu: 'lotto', tab: 'sajunum' },
   '/lotto': { menu: 'lotto', tab: 'lottorec' },
@@ -47,6 +49,7 @@ const MENUS = [
     items: [
       { id: 'fortune', label: '오늘의 운세' },
       { id: 'gunghap', label: '궁합' },
+      { id: 'name', label: '이름점수' },
     ],
   },
   {
@@ -148,6 +151,7 @@ export default function App() {
         {PAGE_H1[tab] && <h1 className="page-h1">{PAGE_H1[tab]}</h1>}
         {tab === 'fortune' && <FortunePage />}
         {tab === 'gunghap' && <GunghapPage />}
+        {tab === 'name' && <NamePage />}
         {tab === 'zodiac' && <ZodiacPage />}
         {tab === 'sajunum' && <SajuPage />}
         {tab === 'lottorec' && <LottoPage />}

@@ -43,8 +43,9 @@ test('외자 이름이면 가성수 1 안내를 보여준다', async () => {
   render(<NamePage loadDict={okDict} />)
   typeName('김', '준')
   fireEvent.click(await screen.findByRole('button', { name: /俊/ }))
-  expect(await screen.findByText(/가성수 1/)).toBeInTheDocument()
-  expect(screen.getByTestId('name-result')).toHaveTextContent(`${nameScore([8], [9]).score}점`)
+  const result = await screen.findByTestId('name-result')
+  expect(result).toHaveTextContent('가성수 1')
+  expect(result).toHaveTextContent(`${nameScore([8], [9]).score}점`)
 })
 
 test('모름을 고르면 한글 획수로 계산하고 참고용으로 표시한다', async () => {

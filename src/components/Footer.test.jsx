@@ -34,7 +34,7 @@ test('푸터에 사이트 메뉴 링크가 모두 있다', () => {
   render(<Footer />)
   const hrefs = [...document.querySelectorAll('.footer-nav a')].map((a) => a.getAttribute('href'))
   expect(hrefs).toEqual(SITE_LINKS.map((l) => l.href))
-  for (const h of ['/gunghap/', '/zodiac/', '/saju/', '/lotto/', '/speetto/', '/info/']) {
+  for (const h of ['/gunghap/', '/name/', '/zodiac/', '/saju/', '/lotto/', '/speetto/', '/info/']) {
     expect(hrefs).toContain(h)
   }
 })
