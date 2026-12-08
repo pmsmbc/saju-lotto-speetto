@@ -193,6 +193,23 @@ export function NamePage({ loadDict = loadHanjaDict }) {
   return (
     <section className="name-page">
       <div className="saju-form surface-card">
+        <div className="person-head">
+          <strong>이름 입력</strong>
+          <button
+            type="button"
+            className="reset-btn"
+            aria-label="작명점수 입력 초기화"
+            onClick={() => {
+              setTouched(true)
+              setSur('')
+              setGiven('')
+              setPicks({})
+              setOpenKey(null)
+            }}
+          >
+            초기화
+          </button>
+        </div>
         <label className="saju-field">
           <span>성</span>
           <input type="text" value={sur} maxLength={3} placeholder="김" autoComplete="off" onChange={(e) => { setTouched(true); setSur(e.target.value.trim()) }} />

@@ -188,3 +188,16 @@ test('저장값 형식이 이상하면 무시한다', () => {
   expect(screen.getByLabelText('성')).toHaveValue('')
   expect(screen.getByLabelText('이름')).toHaveValue('')
 })
+
+test('초기화를 누르면 입력과 선택, 저장값을 모두 지운다', async () => {
+  render(<NamePage loadDict={okDict} />)
+  typeName('김', '민준')
+  fireEvent.click(await screen.findByRole('button', { name: /民/ }))
+  fireEvent.click(screen.getByRole('button', { name: '작명점수 입력 초기화' }))
+  expect(screen.getByLabelText('성')).toHaveValue('')
+  expect(screen.getByLabelText('이름')).toHaveValue('')
+  expect(screen.queryByRole('button', { name: /民/ })).toBeNull()
+  expect(JSON.parse(localStorage.getItem('satto.name'))).toEqual({ sur: '', given: '', picks: {} })
+  typeName('김', '민준')
+  expect(await screen.findByRole('button', { name: /民/ })).toHaveAttribute('aria-pressed', 'false')
+})
