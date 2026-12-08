@@ -74,7 +74,7 @@ function HanjaPicker({ syl, surname, options, picked, onPick, failed }) {
         <span className="hanja-role">{surname ? '성' : '이름'}</span>
       </div>
       {options.length === 0 && !failed && (
-        <p className="hint">'{syl}'에 등록된 인명용 한자가 없어 한글 획수로 계산합니다</p>
+        <p className="hint">{`'${syl}'`}에 등록된 인명용 한자가 없어 한글 획수로 계산합니다</p>
       )}
       <div className="hanja-chips" role="group" aria-label={`${syl} 한자 선택`}>
         {shown.map((o) => (
