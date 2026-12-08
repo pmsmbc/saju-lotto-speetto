@@ -563,7 +563,7 @@ a.nav-tab.active:hover, a.sub-tab.active:hover, a.tag-chip.active:hover { color:
   .zodiac-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* ---------- 이름점수 ---------- */
+/* ---------- 작명점수 ---------- */
 .hanja-row { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
 .hanja-row-head { display: flex; align-items: baseline; gap: 10px; }
 .hanja-syl { font-size: var(--fs-title-l); color: var(--text-strong); }

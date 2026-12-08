@@ -10,7 +10,7 @@ export const YOUTUBE_URL = OPERATOR_YOUTUBE
 export const SITE_LINKS = [
   { href: '/', label: '오늘의 운세' },
   { href: '/gunghap/', label: '궁합' },
-  { href: '/name/', label: '이름점수' },
+  { href: '/name/', label: '작명점수' },
   { href: '/zodiac/', label: '띠별 번호' },
   { href: '/saju/', label: '사주 번호' },
   { href: '/lotto/', label: '로또 추천' },

@@ -49,7 +49,7 @@ const MENUS = [
     items: [
       { id: 'fortune', label: '오늘의 운세' },
       { id: 'gunghap', label: '궁합' },
-      { id: 'name', label: '이름점수' },
+      { id: 'name', label: '작명점수' },
     ],
   },
   {

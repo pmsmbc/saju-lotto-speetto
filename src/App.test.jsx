@@ -27,11 +27,11 @@ test('대메뉴는 사주/로또/스피또/꿈해몽·상식 4개', () => {
   expect(labels).toEqual(['사주', '로또', '스피또', '꿈해몽·상식'])
 })
 
-test('사주 대메뉴의 하위: 오늘의 운세, 궁합, 이름점수', () => {
+test('사주 대메뉴의 하위: 오늘의 운세, 궁합, 작명점수', () => {
   mockFetch()
   render(<App />)
   const subs = [...document.querySelectorAll('.sub-tab')].map((b) => b.textContent)
-  expect(subs).toEqual(['오늘의 운세', '궁합', '이름점수'])
+  expect(subs).toEqual(['오늘의 운세', '궁합', '작명점수'])
 })
 
 test('궁합 하위 탭 클릭 시 궁합 입력 화면 표시', () => {
@@ -85,11 +85,11 @@ test('/gunghap 경로로 접속하면 궁합 화면을 보여준다', () => {
   window.history.pushState({}, '', '/')
 })
 
-test('/name/ 경로로 접속하면 이름점수 화면을 보여준다', () => {
+test('/name/ 경로로 접속하면 작명점수 화면을 보여준다', () => {
   mockFetch()
   window.history.pushState({}, '', '/name/')
   render(<App />)
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('이름 점수 보기')
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('작명 점수 보기')
   expect(screen.getByLabelText('이름')).toBeInTheDocument()
   window.history.pushState({}, '', '/')
 })

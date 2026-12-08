@@ -252,8 +252,8 @@ export function NamePage({ loadDict = loadHanjaDict }) {
           {anyUnknown && <p className="hint">한자를 모르는 글자는 한글 획수로 계산한 참고용 점수입니다</p>}
           <div className="share-row">
             <ShareButton
-              title="사또 - 이름점수"
-              text={`${sur}${given} 이름점수 ${result.score}점`}
+              title="사또 - 작명점수"
+              text={`${sur}${given} 작명점수 ${result.score}점`}
               url={`${window.location.origin}/name/?s=${encodeURIComponent(sur)}&g=${encodeURIComponent(given)}&h=${encodeURIComponent(hanjaText)}`}
             />
           </div>
@@ -261,7 +261,7 @@ export function NamePage({ loadDict = loadHanjaDict }) {
       ) : (
         valid && !loading && <p className="status">글자마다 한자를 고르면 점수가 나와요</p>
       )}
-      {!valid && !sur && !given && <p className="status">성과 이름을 입력하면 이름점수를 보여드려요</p>}
+      {!valid && !sur && !given && <p className="status">성과 이름을 입력하면 작명점수를 보여드려요</p>}
       <p className="hint zodiac-hint">수리성명학 원형이정 4격으로 계산한 점수로, 참고용입니다.</p>
       <PageIntro id="name" />
     </section>
