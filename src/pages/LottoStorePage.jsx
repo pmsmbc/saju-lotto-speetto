@@ -20,6 +20,7 @@ export function LottoStorePage() {
     () => (region ? (data?.top ?? []).filter((s) => s.region === region) : data?.top ?? []),
     [data, region],
   )
+  const num = (v) => (Number.isFinite(v) ? v : 0).toLocaleString()
   const visible = expanded || region ? filtered : filtered.slice(0, FIRST_VIEW)
 
   if (loading) return <p className="status">불러오는 중...</p>
@@ -29,8 +30,8 @@ export function LottoStorePage() {
     <section className="store-page">
       <p className="updated-at">마지막 업데이트: {formatDate(data.updatedAt)}</p>
       <p className="rank-summary">
-        {data.fromDraw}회부터 {data.throughDraw}회까지 <strong>{data.coveredDraws.toLocaleString()}개 회차</strong>의
-        1등 배출 기록 {data.totalRecords.toLocaleString()}건을 판매점별로 모았습니다.
+        {data.fromDraw}회부터 {data.throughDraw}회까지 <strong>{num(data.coveredDraws)}개 회차</strong>의
+        1등 배출 기록 {num(data.totalRecords)}건을 판매점별로 모았습니다.
       </p>
 
       <div className="tag-chips" role="group" aria-label="지역별 보기">
@@ -80,8 +81,8 @@ export function LottoStorePage() {
       )}
 
       <p className="hint zodiac-hint">
-        온라인 구매(동행복권 인터넷 판매)는 판매점이 아니라 순위에서 제외했습니다. 같은 기간 1등 {data.online.count}회가
-        인터넷에서 나왔습니다.
+        온라인 구매(동행복권 인터넷 판매)는 판매점이 아니라 순위에서 제외했습니다.
+        {data.online && <> 같은 기간 1등 {num(data.online.count)}회가 인터넷에서 나왔습니다.</>}
       </p>
 
       <PageIntro id="lottostore" />

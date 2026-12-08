@@ -65,3 +65,9 @@ test('데이터를 못 받으면 오류를 알린다', async () => {
   render(<LottoStorePage />)
   await waitFor(() => expect(screen.getByText(/불러올 수 없습니다/)).toBeInTheDocument())
 })
+
+test('집계 숫자가 빠진 데이터도 화면이 깨지지 않는다', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ updatedAt: '2026-07-01T00:00:00Z', top: [] }) }))
+  render(<LottoStorePage />)
+  expect(await screen.findByText(/1등 배출 기록 0건/)).toBeInTheDocument()
+})

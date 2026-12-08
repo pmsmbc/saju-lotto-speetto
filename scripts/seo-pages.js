@@ -279,7 +279,7 @@ function directoryHtml(articles) {
 ${groups.map((g) => `<h3>${esc(g.label)} ${g.items.length}편</h3>${list(g.items.map((a) => link(`/info/${a.slug}/`, shortName(a.title))))}`).join('\n')}`
 }
 
-export function staticPages({ articles, speetto, lotto, today }) {
+export function staticPages({ articles, today }) {
   // 허브·태그·홈에는 검색에 남긴 글만 잇는다. 뺀 글은 noindex인 /info/all/ 한 곳에서만 잇는다.
   const kept = articles.filter((a) => !a.noindex)
   const dreams = kept.filter((a) => (a.category ?? 'dream') === 'dream')
@@ -289,13 +289,6 @@ export function staticPages({ articles, speetto, lotto, today }) {
   const hidden = articles.length - kept.length
   const newest = latestArticles(articles, 8)
   const latestArticleDate = kept.map((a) => a.date).filter(Boolean).sort().at(-1) ?? today
-  const speettoLines = GAME_TABS.map((g) => {
-    const r = sellingWithRank1(speetto?.rounds, g.code)[0]
-    if (!r) return null
-    const areas = areaSummary(rank1StoresOf(speetto, g.name, r.round))
-    return `${link(`/speetto/${gameSlug(g.code)}/${r.round}/`, `${g.name} ${r.round}회`)} — 1등 ${r.rank1Total}장 중 ${r.rank1Remaining}장 남음${areas.length ? ` · 당첨 지역 ${esc(areas.join(', '))}` : ''}`
-  }).filter(Boolean)
-  const ld = lotto?.latestDraw
 
   return [
     {
