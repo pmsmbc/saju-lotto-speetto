@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T07:19:06.901Z",
+  "updatedAt": "2026-12-10T21:36:31.080Z",
   "rounds": [
     {
       "game": "스피또1000",
@@ -8,7 +8,7 @@
       "status": "판매종료",
       "rank1Remaining": 11,
       "rank1Total": 12,
-      "stockRate": 14
+      "stockRate": 18
     },
     {
       "game": "스피또1000",
@@ -17,7 +17,7 @@
       "status": "판매중",
       "rank1Remaining": 4,
       "rank1Total": 11,
-      "stockRate": 76
+      "stockRate": 96
     },
     {
       "game": "스피또1000",
@@ -206,7 +206,7 @@
       "status": "판매중",
       "rank1Remaining": 0,
       "rank1Total": 8,
-      "stockRate": 76
+      "stockRate": 79
     },
     {
       "game": "스피또2000",
@@ -314,7 +314,7 @@
       "status": "판매중",
       "rank1Remaining": 3,
       "rank1Total": 5,
-      "stockRate": 64
+      "stockRate": 65
     },
     {
       "game": "스피또500",
@@ -451,6 +451,14 @@
       "game": "스피또2000",
       "round": 70,
       "rank": 2,
+      "store": "H마트",
+      "address": "서울 동대문구 한천로 174 1층",
+      "region": "서울"
+    },
+    {
+      "game": "스피또2000",
+      "round": 70,
+      "rank": 2,
       "store": "천하명당로또복권",
       "address": "서울 서대문구 세무서길 12 1층",
       "region": "서울"
@@ -469,6 +477,14 @@
       "rank": 1,
       "store": "GS25간석이화점",
       "address": "인천 남동구 남동대로916번길 40 1층",
+      "region": "인천"
+    },
+    {
+      "game": "스피또2000",
+      "round": 70,
+      "rank": 2,
+      "store": "노다지복권방",
+      "address": "인천 미추홀구 한나루로 400 학익시장",
       "region": "인천"
     },
     {
