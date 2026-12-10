@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-10T01:30:18.314Z",
+  "updatedAt": "2026-12-10T01:57:55.532Z",
   "rounds": [
     {
       "game": "스피또1000",
       "gameCode": "SP1000",
       "round": 112,
-      "status": "판매중",
+      "status": "판매종료",
       "rank1Remaining": 11,
       "rank1Total": 12,
       "stockRate": 14
