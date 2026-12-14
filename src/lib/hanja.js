@@ -31,13 +31,16 @@ export function hanjaOptions(dict, syllable, { surname = false } = {}) {
   const list = dict?.r?.[syllable]
   if (!list) return []
   const options = list.map(([char, strokes, meaning]) => ({ char, strokes, meaning }))
-  if (!surname) return options
-  const preferred = [...(SURNAME_HANJA[syllable] ?? '')]
+  // 획수 오름차순(같으면 사전 순서). 성 자리에서는 성씨 한자를 그보다 앞에 둔다.
+  const preferred = surname ? [...(SURNAME_HANJA[syllable] ?? '')] : []
   const rank = (o) => {
     const i = preferred.indexOf(o.char)
     return i === -1 ? preferred.length : i
   }
-  return options.map((o, i) => [o, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([o]) => o)
+  return options
+    .map((o, i) => [o, i])
+    .sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].strokes - b[0].strokes || a[1] - b[1])
+    .map(([o]) => o)
 }
 
 let cache = null

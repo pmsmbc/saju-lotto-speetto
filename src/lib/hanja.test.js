@@ -41,3 +41,13 @@ test('사전에 없는 음절은 빈 목록', () => {
   expect(hanjaOptions(dict, '똠', { surname: false })).toEqual([])
   expect(hanjaOptions(null, '민', { surname: false })).toEqual([])
 })
+
+test('후보는 획수 오름차순이다 (성 자리는 성씨 한자 다음부터)', () => {
+  const strokes = (opts) => opts.map((o) => o.strokes)
+  const sorted = (a) => [...a].sort((x, y) => x - y)
+  const given = hanjaOptions(dict, '민', { surname: false })
+  expect(strokes(given)).toEqual(sorted(strokes(given)))
+  const sur = hanjaOptions(dict, '정', { surname: true })
+  expect(sur.slice(0, 3).map((o) => o.char)).toEqual(['鄭', '丁', '程'])
+  expect(strokes(sur.slice(3))).toEqual(sorted(strokes(sur.slice(3))))
+})
