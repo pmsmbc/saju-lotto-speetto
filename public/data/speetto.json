@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T12:04:39.435Z",
+  "updatedAt": "2026-12-17T23:31:45.939Z",
   "rounds": [
     {
       "game": "스피또1000",
@@ -8,7 +8,7 @@
       "status": "판매중",
       "rank1Remaining": 12,
       "rank1Total": 12,
-      "stockRate": 0
+      "stockRate": 23
     },
     {
       "game": "스피또1000",
@@ -26,7 +26,7 @@
       "status": "판매중",
       "rank1Remaining": 2,
       "rank1Total": 11,
-      "stockRate": 96
+      "stockRate": 100
     },
     {
       "game": "스피또1000",
@@ -215,7 +215,7 @@
       "status": "판매중",
       "rank1Remaining": 0,
       "rank1Total": 8,
-      "stockRate": 79
+      "stockRate": 82
     },
     {
       "game": "스피또2000",
@@ -323,7 +323,7 @@
       "status": "판매중",
       "rank1Remaining": 3,
       "rank1Total": 5,
-      "stockRate": 65
+      "stockRate": 66
     },
     {
       "game": "스피또500",
@@ -342,6 +342,14 @@
       "rank": 2,
       "store": "교통카드충전소",
       "address": "경기 고양시 덕양구 화정로 58 화정역2번출구",
+      "region": "경기"
+    },
+    {
+      "game": "스피또2000",
+      "round": 70,
+      "rank": 2,
+      "store": "꿈꾸는돼지",
+      "address": "경기 화성시 동탄구 동탄지성로 104 1층",
       "region": "경기"
     },
     {
