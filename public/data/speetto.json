@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T05:31:50.182Z",
+  "updatedAt": "2026-12-18T11:31:48.432Z",
   "rounds": [
     {
       "game": "스피또1000",
@@ -24,7 +24,7 @@
       "gameCode": "SP1000",
       "round": 111,
       "status": "판매중",
-      "rank1Remaining": 2,
+      "rank1Remaining": 1,
       "rank1Total": 11,
       "stockRate": 100
     },
@@ -5958,6 +5958,14 @@
       "rank": 1,
       "store": "경부선 하차장로또방",
       "address": "서울 서초구 신반포로 194 강남고속버스터미널 (경부선)",
+      "region": "서울"
+    },
+    {
+      "game": "스피또1000",
+      "round": 111,
+      "rank": 1,
+      "store": "중앙문구",
+      "address": "서울 양천구 오목로 233 (신정동)",
       "region": "서울"
     },
     {
