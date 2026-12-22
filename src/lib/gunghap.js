@@ -56,7 +56,7 @@ export function gradeOfScore(score) {
   return '상극 — 서로 배려가 열쇠'
 }
 
-// person: 'YYYY-MM-DD' 또는 { birth: 'YYYY-MM-DD', hour: 시지(0~11) | null }
+// person: 'YYYY-MM-DD' 또는 { birth: 'YYYY-MM-DD', hour: 시 값(0~12, saju.js HOUR_OPTIONS) | null }
 function normalize(person) {
   if (typeof person === 'string') return { birth: person, hour: null }
   const hour = person.hour === '' || person.hour == null ? null : Number(person.hour)

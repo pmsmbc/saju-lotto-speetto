@@ -4,6 +4,7 @@ import { HOUR_OPTIONS } from '../lib/saju.js'
 import { lunarToSolar } from '../lib/lunar.js'
 import { todayKST } from '../lib/dateformat.js'
 import ShareButton from '../components/ShareButton.jsx'
+import BirthNotices from '../components/BirthNotices.jsx'
 import PageIntro from '../components/PageIntro.jsx'
 
 const STORE_KEY = 'satto.gunghap'
@@ -83,7 +84,7 @@ function PersonInput({ who, person, onChange, today }) {
       </label>
       {person.cal === 'lunar' && isDate(person.birth) && (
         <p className={solar ? 'cal-note' : 'cal-note error'}>
-          {solar ? `양력 ${solar}으로 계산합니다` : '음력 날짜를 확인해 주세요 (윤달은 지원하지 않아요)'}
+          {solar ? `양력 ${solar}으로 계산합니다` : '음력 날짜를 확인해 주세요 (윤달은 양력으로 바꿔 넣어 주세요)'}
         </p>
       )}
     </div>
@@ -183,6 +184,8 @@ export function GunghapPage({ today = todayKST() }) {
             <li><strong>기운</strong> {result.parts.stem.desc}</li>
             <li><strong>오행</strong> {result.parts.complement.desc}</li>
           </ul>
+          <BirthNotices who="나" birth={solarMine} hour={mine.hour} />
+          <BirthNotices who="상대" birth={solarPartner} hour={partner.hour} />
           <div className="share-row">
             <ShareButton
               title="사또 - 궁합"

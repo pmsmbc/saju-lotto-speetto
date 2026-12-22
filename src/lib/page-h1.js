@@ -2,6 +2,7 @@
 // 헤더의 사이트 이름은 h1이 아니므로, 페이지마다 이 제목 하나가 h1이 된다.
 export const PAGE_H1 = {
   fortune: '오늘의 운세',
+  palja: '사주팔자 보기',
   gunghap: '궁합 보기',
   name: '작명 점수 보기',
   zodiac: '오늘의 띠별 행운 번호',

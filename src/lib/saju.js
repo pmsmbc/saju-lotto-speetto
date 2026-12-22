@@ -137,7 +137,7 @@ export function birthNotices(birthDateStr, hour) {
     const year = Number(birthDateStr.slice(0, 4))
     const at = termMinutes(year, from) - (dayNumber(birthDateStr) - dayNumber(`${birthDateStr.slice(0, 4)}-01-01`)) * DAY
     const name = ({ year: y, month: m }) => `${y.name}년 ${m.name}월`
-    notices.push(`태어나신 날 ${clock(at)}에 ${TERM_NAMES[from]} 절기가 들었습니다. 그 전에 태어나셨으면 ${name(yearMonthAt(birthDateStr, start))}, 그 뒤면 ${name(yearMonthAt(birthDateStr, end - 1))}입니다.`)
+    notices.push(`태어나신 날 ${clock(at)} 무렵 ${TERM_NAMES[from]} 절기가 들었습니다. 그 전에 태어나셨으면 ${name(yearMonthAt(birthDateStr, start))}, 그 뒤면 ${name(yearMonthAt(birthDateStr, end - 1))}입니다.`)
   }
   const saju = yearPillar(birthDateStr, h)
   const folk = folkYearPillar(birthDateStr)
@@ -148,7 +148,7 @@ export function birthNotices(birthDateStr, hour) {
   if (offset !== 0) {
     const size = Math.abs(offset) === 60 ? '1시간' : `${Math.abs(offset)}분`
     const why = offset === -30 ? '한국 표준시가 지금보다 30분 늦던 때' : '서머타임을 쓰던 때'
-    notices.push(`${why}에 태어나셨습니다. 태어난 시각에 ${size}을 ${offset > 0 ? '빼고' : '더하고'} 시를 골라 주세요. 자정을 넘기면 날짜도 함께 바꿔 주세요.`)
+    notices.push(`${why}에 태어나셨습니다. 태어난 시각${offset > 0 ? '에서' : '에'} ${size}을 ${offset > 0 ? '빼고' : '더하고'} 시를 골라 주세요. 자정을 넘기면 날짜도 함께 바꿔 주세요.`)
   }
   return notices
 }

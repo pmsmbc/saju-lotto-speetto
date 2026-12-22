@@ -44,7 +44,7 @@ export function introHtml(id) {
 // 자바스크립트 없이도 개인정보처리방침·소개에 닿을 수 있게 한다.
 export function footerHtml() {
   const links = [
-    ['/', '오늘의 운세'], ['/gunghap/', '궁합'], ['/name/', '작명점수'], ['/zodiac/', '띠별 번호'], ['/saju/', '사주 번호'],
+    ['/', '오늘의 운세'], ['/palja/', '사주팔자'], ['/gunghap/', '궁합'], ['/name/', '작명점수'], ['/zodiac/', '띠별 번호'], ['/saju/', '사주 번호'],
     ['/lotto/', '로또 추천'], ['/lotto-stores/', '로또 1등 배출점'],
     ['/speetto/', '스피또 당첨 지역'], ['/info/', '꿈해몽·상식'],
   ]
@@ -319,6 +319,14 @@ ${introHtml('unse')}
 ${zodiacLinks()}
 ${latestHtml(newest)}
 ${directoryHtml(articles)}`,
+    },
+    {
+      path: 'palja/',
+      title: '사주팔자 보기 - 생년월일시로 보는 내 여덟 글자와 뜻 | 사또',
+      description: '생년월일과 태어난 시를 넣으면 입춘과 절기 시각을 기준으로 사주팔자 네 기둥을 세우고, 여덟 글자의 뜻과 십성, 오행 분포를 쉽게 설명해 드립니다.',
+      lastmod: '2026-12-22', changefreq: 'monthly',
+      html: `<h1>${PAGE_H1.palja}</h1>
+${introHtml('palja')}`,
     },
     {
       path: 'gunghap/',

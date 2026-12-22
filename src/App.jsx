@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import SpeettoPage from './pages/SpeettoPage.jsx'
 import LottoPage from './pages/LottoPage.jsx'
 import LottoStorePage from './pages/LottoStorePage.jsx'
@@ -15,9 +15,13 @@ import { spaClick } from './lib/spa-link.js'
 import { PAGE_H1 } from './lib/page-h1.js'
 import './App.css'
 
+// 뜻풀이 문안은 이 화면에 들어올 때만 받는다
+const PaljaPage = lazy(() => import('./pages/PaljaPage.jsx'))
+
 // 경로 ↔ 화면 매핑 (scripts/make-routes.js 와 함께 유지)
 const ROUTES = {
   '/unse': { menu: 'saju', tab: 'fortune' },
+  '/palja': { menu: 'saju', tab: 'palja' },
   '/gunghap': { menu: 'saju', tab: 'gunghap' },
   '/name': { menu: 'saju', tab: 'name' },
   '/zodiac': { menu: 'lotto', tab: 'zodiac' },
@@ -48,6 +52,7 @@ const MENUS = [
     id: 'saju', label: '사주',
     items: [
       { id: 'fortune', label: '오늘의 운세' },
+      { id: 'palja', label: '사주팔자' },
       { id: 'gunghap', label: '궁합' },
       { id: 'name', label: '작명점수' },
     ],
@@ -150,6 +155,9 @@ export default function App() {
       <main className="app-main">
         {PAGE_H1[tab] && <h1 className="page-h1">{PAGE_H1[tab]}</h1>}
         {tab === 'fortune' && <FortunePage />}
+        {tab === 'palja' && (
+          <Suspense fallback={<p className="status">불러오는 중…</p>}><PaljaPage /></Suspense>
+        )}
         {tab === 'gunghap' && <GunghapPage />}
         {tab === 'name' && <NamePage />}
         {tab === 'zodiac' && <ZodiacPage />}

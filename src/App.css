@@ -563,6 +563,39 @@ a.nav-tab.active:hover, a.sub-tab.active:hover, a.tag-chip.active:hover { color:
   .zodiac-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
+/* ---------- 사주팔자 ---------- */
+.palja-pillar { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.palja-letter {
+  display: flex; flex-direction: column; align-items: center; width: 100%; box-sizing: border-box;
+  padding: 8px 2px; border-radius: 12px; background: var(--surface-solid);
+  box-shadow: inset 0 0 0 1px var(--surface-border); border-top: 4px solid var(--elem);
+}
+.palja-pillar.me .palja-letter:first-of-type, .palja-pillar.me .pillar-label { font-weight: 800; }
+.palja-pillar.me .palja-letter { box-shadow: inset 0 0 0 2px var(--text-strong); }
+.palja-god { font-size: var(--fs-caption); color: var(--text-muted); }
+.palja-hanja { font-size: 32px; line-height: 1.25; font-weight: 800; color: var(--elem); }
+.palja-ko { font-size: var(--fs-body-s); font-weight: 700; color: var(--text-body); }
+.palja-unknown {
+  flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 80px;
+  border-radius: 12px; box-shadow: inset 0 0 0 1px var(--surface-border); color: var(--text-muted);
+}
+.elem-0 { --elem: #7ddc94; }
+.elem-1 { --elem: #ff9a8a; }
+.elem-2 { --elem: #f0c060; }
+.elem-3 { --elem: #e8edf5; }
+.elem-4 { --elem: #8fbcff; }
+.palja-hint { display: block; margin: 10px 0 0; text-align: center; }
+.palja-title { margin: 20px 0 4px; font-size: var(--fs-title-s); font-weight: 800; color: var(--text-strong); }
+.palja-elems { list-style: none; margin: 10px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.palja-elems li { display: flex; align-items: center; gap: 10px; font-size: var(--fs-body-s); }
+.palja-elem-name { width: 3.6em; flex: none; font-weight: 700; }
+.palja-elem-bar { flex: 1; height: 10px; border-radius: 999px; background: var(--surface-solid); overflow: hidden; }
+.palja-elem-fill { display: block; height: 100%; border-radius: 999px; background: var(--elem); }
+.palja-elem-count { width: 2.2em; flex: none; text-align: right; }
+.palja-page .share-row { gap: 8px; }
+.palja-page a.share-btn { text-decoration: none; }
+.birth-notices { list-style: none; margin: 12px 0 0; display: flex; flex-direction: column; gap: 8px; font-size: var(--fs-body-s); line-height: 1.6; }
+
 /* ---------- 작명점수 ---------- */
 /* 성·이름 라벨 너비를 맞춰 두 입력칸을 같은 넓이로 */
 .name-page .saju-field > span { width: 2.5em; }

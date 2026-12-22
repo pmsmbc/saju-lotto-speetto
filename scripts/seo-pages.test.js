@@ -94,7 +94,7 @@ describe('staticPages', () => {
   const pages = staticPages({ articles, speetto, lotto, today: '2026-09-10' })
   const byPath = Object.fromEntries(pages.map((p) => [p.path, p]))
   test('홈·운세·궁합·띠별·사주·글목록을 만든다', () => {
-    expect(Object.keys(byPath).sort()).toEqual(['', 'gunghap/', 'info/', 'info/all/', 'name/', 'saju/', 'unse/', 'zodiac/'].sort())
+    expect(Object.keys(byPath).sort()).toEqual(['', 'gunghap/', 'info/', 'info/all/', 'name/', 'palja/', 'saju/', 'unse/', 'zodiac/'].sort())
   })
   test('모든 페이지가 고유한 제목과 설명을 가진다', () => {
     const titles = pages.map((p) => p.title)
@@ -113,7 +113,7 @@ describe('staticPages', () => {
     expect(byPath[''].html).toContain('/info/')
   })
   test('기능 페이지 링크는 푸터가 담당한다 (모든 페이지에 붙는다)', () => {
-    for (const href of ['/gunghap/', '/name/', '/zodiac/', '/saju/', '/lotto/', '/speetto/', '/info/']) {
+    for (const href of ['/palja/', '/gunghap/', '/name/', '/zodiac/', '/saju/', '/lotto/', '/speetto/', '/info/']) {
       expect(footerHtml(), `푸터에 ${href} 링크가 없다`).toContain(`href="${href}"`)
     }
   })
@@ -194,10 +194,13 @@ describe('기능 페이지 설명 공유', () => {
   const byPath = Object.fromEntries(pages.map((p) => [p.path, p]))
 
   test('도구 페이지 본문에 공용 설명이 실려 있다', () => {
-    for (const [path, id] of [['unse/', 'unse'], ['gunghap/', 'gunghap'], ['name/', 'name'], ['zodiac/', 'zodiac'], ['saju/', 'saju']]) {
+    for (const [path, id] of [['unse/', 'unse'], ['palja/', 'palja'], ['gunghap/', 'gunghap'], ['name/', 'name'], ['zodiac/', 'zodiac'], ['saju/', 'saju']]) {
       const firstPara = PAGE_CONTENT[id].html.match(/<p>([^<]{20,})</)[1].slice(0, 40)
       expect(byPath[path].html, `${path}에 공용 설명이 없다`).toContain(firstPara)
     }
+  })
+  test('사주팔자 설명은 1000자 이상이다', () => {
+    expect(PAGE_CONTENT.palja.html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().length).toBeGreaterThan(1000)
   })
   test('홈도 오늘의 운세 설명을 쓴다 (React가 같은 화면을 그린다)', () => {
     expect(byPath[''].html).toContain(PAGE_CONTENT.unse.heading)

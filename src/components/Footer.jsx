@@ -9,6 +9,7 @@ export const YOUTUBE_URL = OPERATOR_YOUTUBE
 // scripts/seo-pages.js의 footerHtml()과 같은 목록을 유지해야 한다.
 export const SITE_LINKS = [
   { href: '/', label: '오늘의 운세' },
+  { href: '/palja/', label: '사주팔자' },
   { href: '/gunghap/', label: '궁합' },
   { href: '/name/', label: '작명점수' },
   { href: '/zodiac/', label: '띠별 번호' },

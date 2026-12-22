@@ -27,11 +27,11 @@ test('대메뉴는 사주/로또/스피또/꿈해몽·상식 4개', () => {
   expect(labels).toEqual(['사주', '로또', '스피또', '꿈해몽·상식'])
 })
 
-test('사주 대메뉴의 하위: 오늘의 운세, 궁합, 작명점수', () => {
+test('사주 대메뉴의 하위: 오늘의 운세, 사주팔자, 궁합, 작명점수', () => {
   mockFetch()
   render(<App />)
   const subs = [...document.querySelectorAll('.sub-tab')].map((b) => b.textContent)
-  expect(subs).toEqual(['오늘의 운세', '궁합', '작명점수'])
+  expect(subs).toEqual(['오늘의 운세', '사주팔자', '궁합', '작명점수'])
 })
 
 test('궁합 하위 탭 클릭 시 궁합 입력 화면 표시', () => {
@@ -82,6 +82,15 @@ test('/gunghap 경로로 접속하면 궁합 화면을 보여준다', () => {
   window.history.pushState({}, '', '/gunghap')
   render(<App />)
   expect(screen.getByText(/생년월일을 입력하면 궁합/)).toBeInTheDocument()
+  window.history.pushState({}, '', '/')
+})
+
+test('/palja/ 경로로 접속하면 사주팔자 화면을 보여준다', async () => {
+  mockFetch()
+  window.history.pushState({}, '', '/palja/')
+  render(<App />)
+  expect(await screen.findByText(/사주팔자 여덟 글자와 뜻을 보여드려요/)).toBeInTheDocument()
+  expect(document.querySelector('h1').textContent).toBe('사주팔자 보기')
   window.history.pushState({}, '', '/')
 })
 
@@ -186,7 +195,7 @@ test('상단 메뉴와 하위 탭은 href가 있는 링크다', () => {
   expect(navs.map((el) => el.getAttribute('href'))).toEqual(['/unse/', '/zodiac/', '/speetto/', '/info/'])
   const subs = [...document.querySelectorAll('.sub-tab')]
   expect(subs.every((el) => el.tagName === 'A')).toBe(true)
-  expect(subs.map((el) => el.getAttribute('href'))).toEqual(['/unse/', '/gunghap/', '/name/'])
+  expect(subs.map((el) => el.getAttribute('href'))).toEqual(['/unse/', '/palja/', '/gunghap/', '/name/'])
 })
 
 test('메뉴 링크를 클릭하면 전체 페이지 이동 없이 화면만 바꾼다', () => {
