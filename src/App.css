@@ -102,7 +102,9 @@ a.nav-tab.active:hover, a.sub-tab.active:hover, a.tag-chip.active:hover { color:
 
 /* --- Footer --- */
 .app-footer { margin: 40px -16px 0; padding: 16px; border-radius: 14px; background: var(--surface); text-align: center; }
-.footer-links { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 10px; }
+.footer-links a, .footer-links button { white-space: nowrap; }
+@media (max-width: 480px) { .footer-links { justify-content: center; } }
 .footer-youtube {
   display: inline-flex; align-items: center; gap: 7px;
   color: #ffffff; text-decoration: none; font-size: var(--fs-body-s); font-weight: 700;
