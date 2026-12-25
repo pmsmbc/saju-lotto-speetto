@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T12:58:28.335Z",
+  "updatedAt": "2026-12-25T03:47:28.163Z",
   "rounds": [
     {
       "game": "스피또1000",
@@ -8,7 +8,7 @@
       "status": "판매중",
       "rank1Remaining": 12,
       "rank1Total": 12,
-      "stockRate": 23
+      "stockRate": 43
     },
     {
       "game": "스피또1000",
@@ -215,7 +215,7 @@
       "status": "판매중",
       "rank1Remaining": 0,
       "rank1Total": 8,
-      "stockRate": 82
+      "stockRate": 83
     },
     {
       "game": "스피또2000",
@@ -336,6 +336,22 @@
     }
   ],
   "stores": [
+    {
+      "game": "스피또2000",
+      "round": 70,
+      "rank": 2,
+      "store": "25시편의점구미",
+      "address": "경기 성남시 분당구 구미로9번길 1 향정프라자",
+      "region": "경기"
+    },
+    {
+      "game": "스피또2000",
+      "round": 70,
+      "rank": 2,
+      "store": "GS25송산공룡로점",
+      "address": "경기 화성시 만세구 공룡로 410 1층",
+      "region": "경기"
+    },
     {
       "game": "스피또2000",
       "round": 70,
@@ -511,6 +527,14 @@
       "store": "도깨비복권방",
       "address": "인천 계양구 봉오대로 677 1층",
       "region": "인천"
+    },
+    {
+      "game": "스피또2000",
+      "round": 70,
+      "rank": 2,
+      "store": "대박나눔로또",
+      "address": "충북 진천군 중앙북로 21 1층",
+      "region": "충북"
     },
     {
       "game": "스피또2000",
