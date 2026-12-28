@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-28T05:35:15.745Z",
+  "updatedAt": "2026-12-28T15:05:11.669Z",
   "rounds": [
     {
       "game": "스피또1000",
       "gameCode": "SP1000",
       "round": 114,
       "status": "판매중",
-      "rank1Remaining": 12,
+      "rank1Remaining": 11,
       "rank1Total": 12,
       "stockRate": 43
     },
@@ -5914,6 +5914,14 @@
     },
     {
       "game": "스피또1000",
+      "round": 114,
+      "rank": 1,
+      "store": "SE용일초교점",
+      "address": "인천 미추홀구 인주대로251번길 1 1층",
+      "region": "인천"
+    },
+    {
+      "game": "스피또1000",
       "round": 112,
       "rank": 1,
       "store": "해바라기로또",
@@ -8079,78 +8087,6 @@
       "store": "현대장미슈퍼",
       "address": "전북 익산시 동서로61길 41 1층",
       "region": "전북"
-    },
-    {
-      "game": "스피또1000",
-      "round": 83,
-      "rank": 1,
-      "store": "삼성복권방",
-      "address": "경기 동두천시 어수로 100-1 1층",
-      "region": "경기"
-    },
-    {
-      "game": "스피또1000",
-      "round": 83,
-      "rank": 1,
-      "store": "행운마트",
-      "address": "경기 고양시 일산서구 송산로 331 1층",
-      "region": "경기"
-    },
-    {
-      "game": "스피또1000",
-      "round": 83,
-      "rank": 1,
-      "store": "신라슈퍼",
-      "address": "경북 포항시 남구 일월로 112 1층",
-      "region": "경북"
-    },
-    {
-      "game": "스피또1000",
-      "round": 83,
-      "rank": 1,
-      "store": "가로판매대(3번출구)",
-      "address": "서울 강동구 천호대로 1005 천호역3번출구 현대백화점앞 가판대",
-      "region": "서울"
-    },
-    {
-      "game": "스피또1000",
-      "round": 83,
-      "rank": 1,
-      "store": "주택복권",
-      "address": "서울 종로구 종로 216 지하철매점",
-      "region": "서울"
-    },
-    {
-      "game": "스피또1000",
-      "round": 83,
-      "rank": 1,
-      "store": "희망로또 판매점",
-      "address": "인천 부평구 화랑로 94 1층",
-      "region": "인천"
-    },
-    {
-      "game": "스피또1000",
-      "round": 83,
-      "rank": 1,
-      "store": "로또만사통사",
-      "address": "전남 화순군 1 212",
-      "region": "전남"
-    },
-    {
-      "game": "스피또1000",
-      "round": 83,
-      "rank": 1,
-      "store": "이마트24전주용복점",
-      "address": "전북 전주시 완산구 선비로 1429 1층",
-      "region": "전북"
-    },
-    {
-      "game": "스피또1000",
-      "round": 83,
-      "rank": 1,
-      "store": "원세탁소",
-      "address": "충북 괴산군 읍내로6길 16 1층",
-      "region": "충북"
     },
     {
       "game": "스피또500",
