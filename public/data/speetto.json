@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T13:41:09.585Z",
+  "updatedAt": "2027-01-01T04:33:02.765Z",
   "rounds": [
     {
       "game": "스피또1000",
@@ -8,7 +8,7 @@
       "status": "판매중",
       "rank1Remaining": 10,
       "rank1Total": 12,
-      "stockRate": 43
+      "stockRate": 58
     },
     {
       "game": "스피또1000",
@@ -23,7 +23,7 @@
       "game": "스피또1000",
       "gameCode": "SP1000",
       "round": 111,
-      "status": "판매중",
+      "status": "판매종료",
       "rank1Remaining": 0,
       "rank1Total": 11,
       "stockRate": 100
@@ -211,8 +211,17 @@
     {
       "game": "스피또2000",
       "gameCode": "SP2000",
-      "round": 70,
+      "round": 71,
       "status": "판매중",
+      "rank1Remaining": 8,
+      "rank1Total": 8,
+      "stockRate": 14
+    },
+    {
+      "game": "스피또2000",
+      "gameCode": "SP2000",
+      "round": 70,
+      "status": "판매종료",
       "rank1Remaining": 0,
       "rank1Total": 8,
       "stockRate": 83
@@ -319,8 +328,17 @@
     {
       "game": "스피또500",
       "gameCode": "SP500",
-      "round": 48,
+      "round": 50,
       "status": "판매중",
+      "rank1Remaining": 6,
+      "rank1Total": 6,
+      "stockRate": 0
+    },
+    {
+      "game": "스피또500",
+      "gameCode": "SP500",
+      "round": 48,
+      "status": "판매종료",
       "rank1Remaining": 3,
       "rank1Total": 5,
       "stockRate": 66
